@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulateur de recharge</title>
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <meta name="description" content="Simule la recharge d'une voiture électrique : badge, branchement Type 2 ou CCS2, charge en direct, et comparatif avec le diesel et l'essence.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head">
+    <div class="container head-row">
+      <a class="brand" href="#simulateur"><img src="icone.svg" alt="" width="40" height="40"><span><span data-lang="fr">Simulateur de recharge</span><span data-lang="en">Charging simulator</span><span data-lang="es">Simulador de recarga</span></span></a>
+      <a class="back-cv" href="https://barouf-elarif.github.io/stage-at-vev/#simulateur">← <span data-lang="fr">Mon CV</span><span data-lang="en">My CV</span><span data-lang="es">Mi CV</span></a>
+      <div class="lang-switch">
+      <button type="button" class="lang-btn" data-set-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg></button>
+      <button type="button" class="lang-btn" data-set-lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+      <button type="button" class="lang-btn" data-set-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
+      </div>
+    </div>
+    <div class="container head-text">
+      <h1><span data-lang="fr">Combien de temps et combien ça coûte pour recharger ta voiture électrique ?</span><span data-lang="en">How long does it take, and how much does it cost, to charge your electric car?</span><span data-lang="es">¿Cuánto tarda y cuánto cuesta cargar tu coche eléctrico?</span></h1>
+      <p><span data-lang="fr">Choisis ta voiture, passe le badge, branche le câble et suis la charge en direct. Ensuite, compare avec le diesel et l’essence.</span><span data-lang="en">Choose your car, swipe the badge, plug in the cable and follow the charge live. Then compare it with diesel and petrol.</span><span data-lang="es">Elige tu coche, pasa la tarjeta, conecta el cable y sigue la carga en directo. Después, compárala con el diésel y la gasolina.</span></p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="simulateur" class="card">
+      <h2><span data-lang="fr">Simulateur de recharge</span><span data-lang="en">Charging simulator</span><span data-lang="es">Simulador de recarga</span></h2>
+      <p class="sim-intro">
+        <span data-lang="fr">Recharge une voiture électrique comme pendant mes tests chez VEV : passe le badge, branche le câble, lance la charge et suis-la en direct.</span>
+        <span data-lang="en">Charge an electric car like during my tests at VEV: swipe the badge, plug in the cable, start charging and follow it live.</span>
+        <span data-lang="es">Carga un coche eléctrico como en mis pruebas en VEV: pasa la tarjeta, conecta el cable, inicia la carga y síguela en directo.</span>
+      </p>
+      <details class="sim-settings" open>
+        <summary>⚙️ <span data-lang="fr">Réglages : choisis ta voiture et ta charge</span><span data-lang="en">Settings: choose your car and your charge</span><span data-lang="es">Ajustes: elige tu coche y tu carga</span></summary>
+        <div class="set-grid">
+          <label class="set-field set-wide">🚗 <span data-lang="fr">Voiture</span><span data-lang="en">Car</span><span data-lang="es">Coche</span><select autocomplete="off" class="set-car"></select></label>
+          <label class="set-field set-custom">🔋 <span data-lang="fr">Batterie (kWh)</span><span data-lang="en">Battery (kWh)</span><span data-lang="es">Batería (kWh)</span><input autocomplete="off" type="number" class="set-bat" min="15" max="130" step="1"></label>
+          <label class="set-field set-custom">📉 <span data-lang="fr">Consommation (kWh/100 km)</span><span data-lang="en">Consumption (kWh/100 km)</span><span data-lang="es">Consumo (kWh/100 km)</span><input autocomplete="off" type="number" class="set-conso" min="10" max="35" step="0.5"></label>
+          <label class="set-field set-custom">🔌 <span data-lang="fr">Charge max en AC (kW)</span><span data-lang="en">Max AC charging (kW)</span><span data-lang="es">Carga máx. en AC (kW)</span><input autocomplete="off" type="number" class="set-maxac" min="3" max="22" step="0.1"></label>
+          <label class="set-field set-custom">⚡ <span data-lang="fr">Charge max en DC (kW)</span><span data-lang="en">Max DC charging (kW)</span><span data-lang="es">Carga máx. en DC (kW)</span><input autocomplete="off" type="number" class="set-maxdc" min="20" max="350" step="5"></label>
+          <label class="set-field">🔋 <span data-lang="fr">Batterie au départ</span><span data-lang="en">Battery at start</span><span data-lang="es">Batería al inicio</span> <output class="out-start"></output><input autocomplete="off" type="range" class="set-start" min="0" max="90" step="5"></label>
+          <label class="set-field">🎯 <span data-lang="fr">Objectif de charge</span><span data-lang="en">Charge target</span><span data-lang="es">Objetivo de carga</span> <output class="out-target"></output><input autocomplete="off" type="range" class="set-target" min="20" max="100" step="5"></label>
+          <label class="set-field">💶 <span data-lang="fr">Prix à la borne (€/kWh)</span><span data-lang="en">Charger price (€/kWh)</span><span data-lang="es">Precio en el cargador (€/kWh)</span><input autocomplete="off" type="number" class="set-price" min="0" max="2" step="0.01"></label>
+        </div>
+        <p class="set-info"></p>
+      </details>
+      <div class="sim">
+        <div class="sim-left">
+        <svg class="sim-scene" viewBox="0 0 360 170" aria-hidden="true">
+          <rect x="8" y="150" width="344" height="6" rx="3" class="sim-ground"/>
+          <g class="sim-charger">
+            <rect x="24" y="26" width="58" height="124" rx="10" class="sim-box"/>
+            <rect x="34" y="38" width="38" height="26" rx="4" class="sim-screen"/>
+            <circle cx="53" cy="80" r="7" class="sim-led"/>
+            <rect x="38" y="96" width="30" height="20" rx="3" class="sim-badge-zone"/>
+          </g>
+          <path class="sim-cable" d="M82 120 C120 120 130 150 170 150 C200 150 215 118 236 112"/>
+          <g class="sim-car">
+            <path d="M200 120 L214 96 C220 86 230 82 244 82 L300 82 C314 82 322 88 330 98 L344 116 L344 136 L200 136 Z" class="sim-body"/>
+            <path d="M222 100 L232 88 L262 88 L262 100 Z M270 100 L270 88 L298 88 C306 88 312 92 318 100 Z" class="sim-window"/>
+            <circle cx="232" cy="138" r="13" class="sim-wheel"/><circle cx="314" cy="138" r="13" class="sim-wheel"/>
+            <rect x="250" y="108" width="60" height="14" rx="3" class="sim-bat-bg"/>
+            <rect x="252" y="110" width="0" height="10" rx="2" class="sim-bat"/>
+          </g>
+          <text x="53" y="56" text-anchor="middle" class="sim-screen-text">--</text>
+          <text x="272" y="72" text-anchor="middle" class="sim-car-name"></text>
+        </svg>
+          <div class="sim-live">
+            <p class="sim-live-title">📡 <span data-lang="fr">Plateforme (simulation)</span><span data-lang="en">Platform (simulation)</span><span data-lang="es">Plataforma (simulación)</span></p>
+            <dl>
+              <dt><span data-lang="fr">Statut</span><span data-lang="en">Status</span><span data-lang="es">Estado</span></dt><dd class="sim-status">—</dd>
+              <dt><span data-lang="fr">Puissance</span><span data-lang="en">Power</span><span data-lang="es">Potencia</span></dt><dd class="sim-power">0 kW</dd>
+              <dt><span data-lang="fr">Énergie</span><span data-lang="en">Energy</span><span data-lang="es">Energía</span></dt><dd class="sim-energy">0.0 kWh</dd>
+              <dt><span data-lang="fr">Batterie</span><span data-lang="en">Battery</span><span data-lang="es">Batería</span></dt><dd class="sim-soc">20 %</dd>
+              <dt><span data-lang="fr">Durée</span><span data-lang="en">Time</span><span data-lang="es">Duración</span></dt><dd class="sim-time">0 min</dd>
+            </dl>
+            <label class="sim-speed sim-power-select">⚡ <span data-lang="fr">Puissance de la borne</span><span data-lang="en">Charger power</span><span data-lang="es">Potencia del cargador</span>
+              <select autocomplete="off" disabled><option>—</option></select>
+            </label>
+            <label class="sim-speed">⏩ <span data-lang="fr">Vitesse de la simulation</span><span data-lang="en">Simulation speed</span><span data-lang="es">Velocidad de la simulación</span>
+              <select autocomplete="off" class="sim-speed-sel"><option value="120">×120</option><option value="600" selected>×600</option><option value="1800">×1800</option></select>
+            </label>
+          </div>
+        </div>
+        <div class="sim-panel">
+          <ol class="sim-steps">
+            <li data-step="badge"><button type="button" class="sim-btn" data-act="badge">🪪 <span data-lang="fr">Passer le badge</span><span data-lang="en">Swipe the badge</span><span data-lang="es">Pasar la tarjeta</span></button></li>
+            <li data-step="plug">
+              <span class="sim-label"><span data-lang="fr">Brancher :</span><span data-lang="en">Plug in:</span><span data-lang="es">Conectar:</span></span>
+              <button type="button" class="sim-btn" data-act="plug" data-plug="ac">🔌 Type 2 <small>AC · 3,7–22 kW</small></button>
+              <button type="button" class="sim-btn" data-act="plug" data-plug="dc">⚡ Combo CCS2 <small>DC · 50–350 kW</small></button>
+            </li>
+            <li data-step="start"><button type="button" class="sim-btn sim-go" data-act="start">▶ <span data-lang="fr">Démarrer la charge</span><span data-lang="en">Start charging</span><span data-lang="es">Iniciar la carga</span></button></li>
+            <li data-step="stop"><button type="button" class="sim-btn sim-stop" data-act="stop">■ <span data-lang="fr">Arrêter et libérer la borne</span><span data-lang="en">Stop and release the charger</span><span data-lang="es">Detener y liberar el cargador</span></button></li>
+          </ol>
+        </div>
+      </div>
+      <p class="sim-msg" role="status" aria-live="polite"></p>
+      <div class="sim-compare">
+        <div class="cmp-head">
+          <p class="sim-live-title">⛽ <span data-lang="fr">Comparatif : électrique ou thermique ?</span><span data-lang="en">Comparison: electric or fuel?</span><span data-lang="es">Comparativa: ¿eléctrico o combustión?</span></p>
+          <div class="cmp-tabs" role="tablist"><button type="button" role="tab" data-tab="charge" aria-selected="true">🔋 <span data-lang="fr">Cette charge</span><span data-lang="en">This charge</span><span data-lang="es">Esta carga</span></button><button type="button" role="tab" data-tab="month" aria-selected="false">📅 <span data-lang="fr">Mois et années</span><span data-lang="en">Months and years</span><span data-lang="es">Meses y años</span></button><button type="button" role="tab" data-tab="time" aria-selected="false">⏱️ <span data-lang="fr">Temps de charge</span><span data-lang="en">Charging time</span><span data-lang="es">Tiempo de carga</span></button><button type="button" role="tab" data-tab="trip" aria-selected="false">🗺️ <span data-lang="fr">Trajet</span><span data-lang="en">Trip</span><span data-lang="es">Viaje</span></button></div>
+        </div>
+        <details class="cmp-opts">
+          <summary>⚙️ <span data-lang="fr">Prix et consommation (carburant, électricité à la maison)</span><span data-lang="en">Prices and consumption (fuel, home electricity)</span><span data-lang="es">Precios y consumo (combustible, electricidad en casa)</span></summary>
+          <div class="set-grid cmp-settings">
+          <label class="set-field">⛽ <span data-lang="fr">Diesel : prix (€/L)</span><span data-lang="en">Diesel: price (€/L)</span><span data-lang="es">Diésel: precio (€/L)</span><input autocomplete="off" type="number" class="set-dprice" min="0.5" max="4" step="0.01"></label>
+          <label class="set-field">⛽ <span data-lang="fr">Diesel : conso (L/100 km)</span><span data-lang="en">Diesel: consumption (L/100 km)</span><span data-lang="es">Diésel: consumo (L/100 km)</span><input autocomplete="off" type="number" class="set-dconso" min="2" max="20" step="0.1"></label>
+          <label class="set-field">⛽ <span data-lang="fr">Essence : prix (€/L)</span><span data-lang="en">Petrol: price (€/L)</span><span data-lang="es">Gasolina: precio (€/L)</span><input autocomplete="off" type="number" class="set-eprice" min="0.5" max="4" step="0.01"></label>
+          <label class="set-field">⛽ <span data-lang="fr">Essence : conso (L/100 km)</span><span data-lang="en">Petrol: consumption (L/100 km)</span><span data-lang="es">Gasolina: consumo (L/100 km)</span><input autocomplete="off" type="number" class="set-econso" min="2" max="20" step="0.1"></label>
+          <label class="set-field">🏠 <span data-lang="fr">Électricité à la maison (€/kWh)</span><span data-lang="en">Home electricity (€/kWh)</span><span data-lang="es">Electricidad en casa (€/kWh)</span><input autocomplete="off" type="number" class="set-home" min="0" max="1" step="0.01"></label>
+        </div>
+        </details>
+        <div class="cmp-panel" data-panel="charge">
+          <p class="cmp-km-line"><span data-lang="fr">Autonomie récupérée :</span><span data-lang="en">Range gained:</span><span data-lang="es">Autonomía recuperada:</span> <strong class="cmp-km">0 km</strong></p>
+          <div class="cmp-rows">
+          <span class="cmp-name">⛽ <span data-lang="fr">Diesel</span><span data-lang="en">Diesel</span><span data-lang="es">Diésel</span></span>
+          <span class="cmp-track"><span class="cmp-bar cmp-bar-diesel"></span></span><strong class="cmp-diesel">0,00 €</strong>
+          <span class="cmp-name">⛽ <span data-lang="fr">Essence</span><span data-lang="en">Petrol</span><span data-lang="es">Gasolina</span></span>
+          <span class="cmp-track"><span class="cmp-bar cmp-bar-essence"></span></span><strong class="cmp-essence">0,00 €</strong>
+          <span class="cmp-name">⚡ <span data-lang="fr">Électrique, à la borne</span><span data-lang="en">Electric, at the charger</span><span data-lang="es">Eléctrico, en el cargador</span></span>
+          <span class="cmp-track"><span class="cmp-bar cmp-bar-elec"></span></span><strong class="cmp-elec">0,00 €</strong>
+          <span class="cmp-name">🏠 <span data-lang="fr">Électrique, à la maison</span><span data-lang="en">Electric, at home</span><span data-lang="es">Eléctrico, en casa</span></span>
+          <span class="cmp-track"><span class="cmp-bar cmp-bar-home"></span></span><strong class="cmp-home">0,00 €</strong>
+        </div>
+          <p class="cmp-totals">
+          <span>💰 <span data-lang="fr">Économie à la borne :</span><span data-lang="en">Savings at the charger:</span><span data-lang="es">Ahorro en el cargador:</span> <strong class="cmp-save">0,00 €</strong></span>
+          <span>🌱 CO₂ : <strong class="cmp-co2">0 kg → 0 kg</strong></span>
+        </p>
+          <div class="cmp-cards">
+          <div class="cmp-card"><span class="cmp-card-t">💶 <span data-lang="fr">Coût aux 100 km</span><span data-lang="en">Cost per 100 km</span><span data-lang="es">Coste cada 100 km</span></span><span class="c100"></span></div>
+          <div class="cmp-card"><span class="cmp-card-t">🌳 <span data-lang="fr">CO₂ évité sur 1 an</span><span data-lang="en">CO₂ avoided in 1 year</span><span data-lang="es">CO₂ evitado en 1 año</span></span><span class="cco2"></span></div>
+          <div class="cmp-card"><span class="cmp-card-t">⏱️ <span data-lang="fr">Pour récupérer 100 km</span><span data-lang="en">To gain 100 km</span><span data-lang="es">Para recuperar 100 km</span></span><span class="ctime"></span></div>
+          <div class="cmp-card"><span class="cmp-card-t">🛣️ <span data-lang="fr">Autonomie batterie pleine</span><span data-lang="en">Full battery range</span><span data-lang="es">Autonomía con batería llena</span></span><span class="crange"></span></div>
+        </div>
+        </div>
+        <div class="cmp-month cmp-panel" data-panel="month" hidden>
+          <p class="sim-live-title"><label class="sim-speed cmp-month-km"><span data-lang="fr">Je roule</span><span data-lang="en">I drive</span><span data-lang="es">Conduzco</span> <output class="out-km"></output> <span data-lang="fr">par mois</span><span data-lang="en">per month</span><span data-lang="es">al mes</span>
+              <input autocomplete="off" type="range" class="set-km" min="100" max="4000" step="100" value="1000"></label>
+          </p>
+          <div class="cmp-month-grid">
+            <div><span>⛽ <span data-lang="fr">Diesel</span><span data-lang="en">Diesel</span><span data-lang="es">Diésel</span></span><strong class="m-diesel">—</strong></div><div><span>⛽ <span data-lang="fr">Essence</span><span data-lang="en">Petrol</span><span data-lang="es">Gasolina</span></span><strong class="m-essence">—</strong></div>
+            <div><span>⚡ <span data-lang="fr">À la borne</span><span data-lang="en">At the charger</span><span data-lang="es">En el cargador</span></span><strong class="m-elec">—</strong></div>
+            <div><span>🏠 <span data-lang="fr">À la maison</span><span data-lang="en">At home</span><span data-lang="es">En casa</span></span><strong class="m-home">—</strong></div>
+          </div>
+          <table class="cmp-table">
+            <thead><tr><th></th><th><span data-lang="fr">par mois</span><span data-lang="en">per month</span><span data-lang="es">al mes</span></th><th><span data-lang="fr">par an</span><span data-lang="en">per year</span><span data-lang="es">al año</span></th><th><span data-lang="fr">en 5 ans</span><span data-lang="en">in 5 years</span><span data-lang="es">en 5 años</span></th></tr></thead>
+            <tbody>
+              <tr><th>💰 <span data-lang="fr">À la borne</span><span data-lang="en">At the charger</span><span data-lang="es">En el cargador</span> <small><span data-lang="fr">vs diesel</span><span data-lang="en">vs diesel</span><span data-lang="es">vs diésel</span></small></th><td class="s-b1"></td><td class="s-b12"></td><td class="s-b60"></td></tr>
+              <tr><th>💰 <span data-lang="fr">À la borne</span><span data-lang="en">At the charger</span><span data-lang="es">En el cargador</span> <small><span data-lang="fr">vs essence</span><span data-lang="en">vs petrol</span><span data-lang="es">vs gasolina</span></small></th><td class="s-be1"></td><td class="s-be12"></td><td class="s-be60"></td></tr>
+              <tr><th>🏠 <span data-lang="fr">À la maison</span><span data-lang="en">At home</span><span data-lang="es">En casa</span> <small><span data-lang="fr">vs diesel</span><span data-lang="en">vs diesel</span><span data-lang="es">vs diésel</span></small></th><td class="s-h1"></td><td class="s-h12"></td><td class="s-h60"></td></tr>
+              <tr><th>🏠 <span data-lang="fr">À la maison</span><span data-lang="en">At home</span><span data-lang="es">En casa</span> <small><span data-lang="fr">vs essence</span><span data-lang="en">vs petrol</span><span data-lang="es">vs gasolina</span></small></th><td class="s-he1"></td><td class="s-he12"></td><td class="s-he60"></td></tr>
+              <tr><th>🌱 <span data-lang="fr">CO₂ évité</span><span data-lang="en">CO₂ avoided</span><span data-lang="es">CO₂ evitado</span> <small><span data-lang="fr">vs diesel</span><span data-lang="en">vs diesel</span><span data-lang="es">vs diésel</span></small></th><td class="s-c1"></td><td class="s-c12"></td><td class="s-c60"></td></tr>
+              <tr><th>🌱 <span data-lang="fr">CO₂ évité</span><span data-lang="en">CO₂ avoided</span><span data-lang="es">CO₂ evitado</span> <small><span data-lang="fr">vs essence</span><span data-lang="en">vs petrol</span><span data-lang="es">vs gasolina</span></small></th><td class="s-ce1"></td><td class="s-ce12"></td><td class="s-ce60"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cmp-block cmp-panel" data-panel="time" hidden>
+          <p class="sim-live-title"><span>⏱️ <span data-lang="fr">Combien de temps pour charger ?</span><span data-lang="en">How long does it take to charge?</span><span data-lang="es">¿Cuánto tarda en cargar?</span></span> <small class="cmp-span"></small></p>
+          <div class="cmp-times"></div>
+          <p class="cmp-hint"><span data-lang="fr">La voiture limite parfois la puissance : une borne de 350 kW ne charge pas plus vite qu’une de 50 kW si la voiture n’accepte que 50 kW.</span><span data-lang="en">The car sometimes limits the power: a 350 kW charger is no faster than a 50 kW one if the car only accepts 50 kW.</span><span data-lang="es">El coche a veces limita la potencia: un cargador de 350 kW no carga más rápido que uno de 50 kW si el coche solo acepta 50 kW.</span></p>
+        </div>
+        <div class="cmp-block cmp-panel" data-panel="trip" hidden>
+          <p class="sim-live-title"><label class="sim-speed"><span data-lang="fr">Trajet</span><span data-lang="en">Trip</span><span data-lang="es">Viaje</span><select autocomplete="off" class="set-trip">
+              <option value="30">30 km</option>
+              <option value="200" selected>Nice → Marseille (200 km)</option>
+              <option value="470">Nice → Lyon (470 km)</option>
+              <option value="930">Nice → Paris (930 km)</option>
+              <option value="custom">…</option>
+            </select></label>
+            <label class="sim-speed set-trip-custom" hidden><input autocomplete="off" type="number" class="set-tripkm" min="1" max="5000" step="1" value="100"> km</label>
+          </p>
+          <div class="cmp-month-grid">
+            <div><span>⛽ <span data-lang="fr">Diesel</span><span data-lang="en">Diesel</span><span data-lang="es">Diésel</span></span><strong class="t-diesel">—</strong></div><div><span>⛽ <span data-lang="fr">Essence</span><span data-lang="en">Petrol</span><span data-lang="es">Gasolina</span></span><strong class="t-essence">—</strong></div>
+            <div><span>⚡ <span data-lang="fr">À la borne</span><span data-lang="en">At the charger</span><span data-lang="es">En el cargador</span></span><strong class="t-elec">—</strong></div>
+            <div><span>🏠 <span data-lang="fr">À la maison</span><span data-lang="en">At home</span><span data-lang="es">En casa</span></span><strong class="t-home">—</strong></div>
+          </div>
+          <p class="cmp-trip-info"></p>
+        </div>
+      </div>
+      <p class="sim-note">
+        <span data-lang="fr">Valeurs approximatives, à titre d’exemple. En courant continu (CCS2), la puissance baisse quand la batterie se remplit, pour la protéger. Par défaut : borne à 0,56 €/kWh, électricité à la maison à 0,25 €/kWh, diesel à 1,70 €/L et 6 L/100 km, essence à 1,80 €/L et 6,5 L/100 km. CO₂ : 2,65 kg par litre de gazole, 2,30 kg par litre d’essence, environ 50 g par kWh d’électricité en France ; un arbre absorbe environ 25 kg de CO₂ par an.</span><span data-lang="en">Approximate values, as an example. With direct current (CCS2), power drops as the battery fills up, to protect it. Defaults: charger at €0.56/kWh, home electricity at €0.25/kWh, diesel at €1.70/L and 6 L/100 km, petrol at €1.80/L and 6.5 L/100 km. CO₂: 2.65 kg per litre of diesel, 2.30 kg per litre of petrol, about 50 g per kWh of electricity in France; a tree absorbs about 25 kg of CO₂ per year.</span><span data-lang="es">Valores aproximados, a modo de ejemplo. En corriente continua (CCS2), la potencia baja cuando la batería se llena, para protegerla. Por defecto: cargador a 0,56 €/kWh, electricidad en casa a 0,25 €/kWh, diésel a 1,70 €/L y 6 L/100 km, gasolina a 1,80 €/L y 6,5 L/100 km. CO₂: 2,65 kg por litro de gasóleo, 2,30 kg por litro de gasolina, unos 50 g por kWh de electricidad en Francia; un árbol absorbe unos 25 kg de CO₂ al año.</span>
+      </p>
+    </section>
+
+    <section class="card how">
+      <h2><span data-lang="fr">Comment ça marche ?</span><span data-lang="en">How does it work?</span><span data-lang="es">¿Cómo funciona?</span></h2>
+      <div class="how-grid">
+        <div>
+          <h3>🔌 Type 2 <small>AC</small></h3>
+          <p><span data-lang="fr">La prise la plus courante en Europe, en courant alternatif. De 3,7 à 22 kW : parfait à la maison, au travail ou sur un parking, quand la voiture reste garée plusieurs heures.</span><span data-lang="en">The most common plug in Europe, using alternating current. From 3.7 to 22 kW: ideal at home, at work or in a car park, when the car stays parked for several hours.</span><span data-lang="es">El enchufe más común en Europa, en corriente alterna. De 3,7 a 22 kW: perfecto en casa, en el trabajo o en un aparcamiento, cuando el coche se queda aparcado varias horas.</span></p>
+        </div>
+        <div>
+          <h3>⚡ Combo CCS2 <small>DC</small></h3>
+          <p><span data-lang="fr">La charge rapide, en courant continu. De 50 à 350 kW, sur l’autoroute par exemple. Au-dessus de 80 %, la puissance baisse pour protéger la batterie.</span><span data-lang="en">Fast charging, using direct current. From 50 to 350 kW, on the motorway for example. Above 80%, the power drops to protect the battery.</span><span data-lang="es">La carga rápida, en corriente continua. De 50 a 350 kW, en la autopista por ejemplo. Por encima del 80 %, la potencia baja para proteger la batería.</span></p>
+        </div>
+        <div>
+          <h3>🚗 <span data-lang="fr">La voiture décide aussi</span><span data-lang="en">The car decides too</span><span data-lang="es">El coche también decide</span></h3>
+          <p><span data-lang="fr">Une borne de 350 kW ne va pas plus vite si la voiture n’accepte que 50 kW. Le simulateur prend en compte la puissance maximale de chaque voiture.</span><span data-lang="en">A 350 kW charger is no faster if the car only accepts 50 kW. The simulator takes each car’s maximum power into account.</span><span data-lang="es">Un cargador de 350 kW no va más rápido si el coche solo acepta 50 kW. El simulador tiene en cuenta la potencia máxima de cada coche.</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container">
+      <p><span data-lang="fr">Réalisé par Elarif Barouf, élève en 1CIEL au lycée Eucalyptus à Nice, pendant son stage chez VEV (logiciels de gestion pour la recharge de véhicules électriques). Les étapes reprennent ses tests de borne.</span><span data-lang="en">Made by Elarif Barouf, a 1CIEL student at Lycée Eucalyptus in Nice, during an internship at VEV (management software for electric vehicle charging). The steps follow real charger tests carried out there.</span><span data-lang="es">Hecho por Elarif Barouf, estudiante de 1CIEL en el instituto Eucalyptus de Niza, durante sus prácticas en VEV (software de gestión para la recarga de vehículos eléctricos). Los pasos siguen sus pruebas de cargadores.</span></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var titles = { fr: "Simulateur de recharge", en: "Charging simulator", es: "Simulador de recarga" };
+      function setLang(lang) {
+        document.documentElement.lang = lang;
+        document.title = titles[lang];
+        document.querySelectorAll(".lang-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.setLang === lang); });
+        try { localStorage.setItem("lang", lang); } catch (e) {}
+      }
+      document.querySelectorAll(".lang-btn").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.setLang); }); });
+      var saved = null;
+      try { saved = localStorage.getItem("lang"); } catch (e) {}
+      if (!titles[saved]) { var n = (navigator.language || "fr").slice(0, 2); saved = titles[n] ? n : "fr"; }
+      setLang(saved);
+    })();
+  </script>
+  <script src="simulateur.js"></script>
+</body>
+</html>
