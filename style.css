@@ -339,3 +339,14 @@ main.container { margin-top: -24px; padding-top: 0; }
 .v-pump-grid > div.off .p-avg { font-size: .95rem; font-weight: 500; color: var(--muted); }
 @media (max-width: 560px) { .v-pump-grid { gap: 6px; } .v-pump-grid > div { padding: 8px; } .p-avg { font-size: 1rem; } }
 .p-min { white-space: nowrap; }
+
+/* ---- Bandeau en deux blocs : la ville (prix du carburant), puis les économies ---- */
+.verdict > .v-title { margin-bottom: 14px; }
+.v-block { background: color-mix(in srgb, var(--card) 70%, transparent); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.v-block + .v-block { margin-top: 14px; }
+.card .v-step { margin: 0 0 10px; font-size: 1.05rem; color: var(--heading); }
+.v-block .v-pump { margin-top: 12px; }
+.v-block .v-ctx { margin-top: 12px; }
+.v-block-save .v-field { min-width: min(100%, 320px); }
+@media (max-width: 560px) { .v-block { padding: 12px 10px; } }
+@media (max-width: 560px) { .p-min { white-space: normal; } .v-pump-grid > div { padding: 8px 6px; } }
