@@ -6,9 +6,12 @@
   <title>Simulateur de recharge</title>
   <link rel="icon" href="icone.svg" type="image/svg+xml">
   <meta name="description" content="Simule la recharge d'une voiture électrique : badge, branchement Type 2 ou CCS2, charge en direct, et comparatif avec le diesel et l'essence.">
-  <script>/* Thème clair ou sombre : le choix fait ici, sinon le thème clair/sombre du CV, sinon le réglage de l'appareil */
-  try { var st = localStorage.getItem("sim-theme"), cv = localStorage.getItem("theme"); if (st !== "light" && st !== "dark") st = (cv === "light" || cv === "dark") ? cv : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.theme = st; } catch (e) {}</script>
+  <script src="themes.js"></script>
+  <script>/* Thème : le même que sur le CV (même mémoire en ligne), seulement s'il est débloqué ; sinon le réglage de l'appareil */
+  try { var t = localStorage.getItem("theme"), u = JSON.parse(localStorage.getItem("unlocked") || "[]"), th = (window.THEMES_CV || []).filter(function (x) { return x.id === t; })[0];
+    if (th && (th.groupe === "base" || (th.groupe === "secret" && u.indexOf(t) > -1) || (th.groupe === "labo" && u.indexOf("labo") > -1))) document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="themes.css">
 </head>
 <body>
   <header class="site-head">
@@ -16,7 +19,7 @@
       <a class="brand" href="#simulateur"><img src="icone.svg" alt="" width="40" height="40"><span><span data-lang="fr">Simulateur de recharge</span><span data-lang="en">Charging simulator</span><span data-lang="es">Simulador de recarga</span></span></a>
       <a class="back-cv" href="https://barouf-elarif.github.io/stage-at-vev/#simulateur">← <span data-lang="fr">Mon CV</span><span data-lang="en">My CV</span><span data-lang="es">Mi CV</span></a>
       <div class="lang-switch">
-      <button type="button" class="theme-toggle"></button>
+      <select class="theme-select" aria-label="Thème"></select>
       <button type="button" class="lang-btn" data-set-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg></button>
       <button type="button" class="lang-btn" data-set-lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
       <button type="button" class="lang-btn" data-set-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
@@ -234,22 +237,39 @@
     })();
   </script>
   <script>
-    // Bouton clair / sombre
+    // Menu des thèmes : les thèmes du CV que tu as débloqués (la liste vient de themes.js)
     (function () {
-      var b = document.querySelector(".theme-toggle"), html = document.documentElement;
-      var tip = { light: { fr: "Passer en sombre", en: "Switch to dark", es: "Pasar a oscuro" }, dark: { fr: "Passer en clair", en: "Switch to light", es: "Pasar a claro" } };
-      function paint() {
-        var t = html.dataset.theme === "dark" ? "dark" : "light";
-        b.textContent = t === "dark" ? "☀️" : "🌙";
-        b.title = tip[t][html.lang] || tip[t].fr; b.setAttribute("aria-label", b.title);
+      var sel = document.querySelector(".theme-select"), html = document.documentElement;
+      var T = {
+        auto: { fr: "🎨 Automatique", en: "🎨 Automatic", es: "🎨 Automático" },
+        base: { fr: "Thèmes", en: "Themes", es: "Temas" },
+        secret: { fr: "Thèmes secrets", en: "Secret themes", es: "Temas secretos" },
+        labo: { fr: "Laboratoire", en: "Lab", es: "Laboratorio" },
+        tip: { fr: "Thème", en: "Theme", es: "Tema" }
+      };
+      var NOMS = { light: { en: "☀️ Light", es: "☀️ Claro" }, dark: { en: "🌙 Dark", es: "🌙 Oscuro" }, violet: { en: "🟣 Purple", es: "🟣 Morado" }, vert: { en: "🟢 Green", es: "🟢 Verde" }, orange: { en: "🟠 Orange", es: "🟠 Naranja" }, eclipse: { en: "🌑 Eclipse", es: "🌑 Eclipse" } };
+      function lang() { return html.lang || "fr"; }
+      function unlocked() { try { return JSON.parse(localStorage.getItem("unlocked") || "[]"); } catch (e) { return []; } }
+      function fill() {
+        var u = unlocked(), l = lang(), cur = html.dataset.theme || "auto";
+        var opt = function (id, nom) { return '<option value="' + id + '"' + (id === cur ? " selected" : "") + ">" + nom + "</option>"; };
+        var out = opt("auto", T.auto[l]);
+        ["base", "secret", "labo"].forEach(function (g) {
+          var list = (window.THEMES_CV || []).filter(function (x) {
+            return x.groupe === g && (g === "base" || (g === "secret" ? u.indexOf(x.id) > -1 : u.indexOf("labo") > -1));
+          });
+          if (!list.length) return;
+          out += '<optgroup label="' + T[g][l] + '">' + list.map(function (x) { return opt(x.id, (NOMS[x.id] && NOMS[x.id][l]) || x.nom); }).join("") + "</optgroup>";
+        });
+        sel.innerHTML = out;
+        sel.title = T.tip[l]; sel.setAttribute("aria-label", sel.title);
       }
-      b.addEventListener("click", function () {
-        html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
-        try { localStorage.setItem("sim-theme", html.dataset.theme); } catch (e) {}
-        paint();
+      sel.addEventListener("change", function () {
+        if (sel.value === "auto") delete html.dataset.theme; else html.dataset.theme = sel.value;
+        try { localStorage.setItem("theme", sel.value); } catch (e) {}
       });
-      new MutationObserver(paint).observe(html, { attributes: true, attributeFilter: ["lang"] });
-      paint();
+      new MutationObserver(fill).observe(html, { attributes: true, attributeFilter: ["lang"] });
+      fill();
     })();
   </script>
   <script src="simulateur.js"></script>
