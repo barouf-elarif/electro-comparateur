@@ -540,8 +540,10 @@
     var homeYear = (cheapFuel - m.home) * 12, pubYear = (cheapFuel - m.elec) * 12;
     var co2 = (Math.min(m.co2Fuel, m.co2Ess) - m.co2Elec) * 12;
     var e = carEntry(), carName = e.g === "perso" ? L({ fr: "ta voiture", en: "your car", es: "tu coche" }) : L(e.n);
+    $(".v-car-name").textContent = carName;
     var where = cityName(cfg.city), live = cfg.live && fuelLive && fuelLive.n;
     box.classList.toggle("loading", !!(cfg.live && fuelBusy));
+    var save = $(".v-block-save"); if (save) save.classList.toggle("loading", !!(cfg.live && fuelBusy));
     renderPump(where);
     $(".v-big").textContent = money(Math.max(0, homeYear));
     $(".v-5y").textContent = money(Math.max(0, homeYear * 5));
