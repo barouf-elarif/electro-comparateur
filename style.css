@@ -179,7 +179,7 @@ html body::after { right: 0; transform: scaleX(-1); }
 .set-field[hidden] { display: none; }
 .set-wide { grid-column: span 2; }
 @media (max-width: 560px) {  .set-wide { grid-column: auto; }}
-.set-field select, .set-field input[type=number] { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
+.set-field select, .set-field input[type=number], .set-field input[type=text] { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
 .set-field input[type=range], .cmp-month-km input[type=range] { width: 100%; accent-color: var(--accent); }
 .set-field output, .cmp-month-km output { font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
 .set-field :disabled { opacity: .5; cursor: not-allowed; }
@@ -280,3 +280,7 @@ main.container { margin-top: -24px; padding-top: 0; }
 .site-foot p { max-width: 70ch; margin: 0 auto; }
 .back-cv { margin-left: auto; color: #fff; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; }
 .back-cv:hover { background: rgba(255,255,255,.12); }
+.fuel-live { grid-column: 1 / -1; margin: 10px 0 0; font-size: .85rem; color: var(--muted); }
+.fuel-live:empty { display: none; }
+.fuel-live-btn { font: inherit; font-weight: 600; color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+.fuel-live-btn:hover { background: var(--accent); color: #fff; }
