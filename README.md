@@ -10,8 +10,8 @@ Simulateur de recharge de voiture électrique, réalisé par **Elarif Barouf** p
 - Suivre les étapes d'une vraie recharge : passer le badge, brancher (Type 2 en AC ou Combo CCS2 en DC), démarrer, suivre la charge en direct, arrêter et libérer la borne.
 - Comparer avec le diesel et l'essence : coût de la charge, par mois, par an et sur 5 ans, CO₂ évité, temps de charge et trajets.
 - Choisir où l'on charge : à la maison en heures creuses, borne publique AC, charge rapide DC en ville ou sur l'autoroute, Superchargeur Tesla (avec une Tesla ou une autre voiture). Le prix au kWh change tout seul.
-- Prix du carburant **réels, du jour** : on choisit son département et le simulateur prend la moyenne de toutes ses stations, grâce à l'API ouverte de l'État.
-- Un bandeau « Passer à l'électrique, ça vaut le coup ? » montre tout de suite l'économie par an et sur 5 ans, et le CO₂ évité, avec les vrais prix du département.
+- Prix du carburant **réels, du jour** : on choisit sa ville parmi les grandes villes de France et le simulateur prend la moyenne des stations à moins de 10 km du centre, grâce à l'API ouverte de l'État.
+- Un bandeau « Passer à l'électrique, ça vaut le coup ? » montre tout de suite l'économie par an et sur 5 ans, et le CO₂ évité, avec les vrais prix de la ville.
 - Trois langues : français, anglais et espagnol.
 
 ## Fichiers
@@ -26,7 +26,7 @@ Simulateur de recharge de voiture électrique, réalisé par **Elarif Barouf** p
 ## D'où viennent les prix
 
 - **Électricité** (TTC, décembre 2026) : maison heures creuses 0,159 €/kWh (tarif réglementé EDF), borne publique AC 0,45 € (Selectra), DC en ville 0,60 € (Selectra, Que Choisir), DC autoroute 0,60 € (Que Choisir, Ionity), Superchargeur Tesla 0,35 € avec une Tesla et 0,50 € avec une autre voiture (Tesla Mag).
-- **Carburant** : jeu de données « Prix des carburants en France – Flux instantané – v2 » sur [data.economie.gouv.fr](https://data.economie.gouv.fr/explore/dataset/prix-des-carburants-en-france-flux-instantane-v2/), mis à jour toutes les 10 minutes. Exemple : `https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records?where=code_departement="06"&select=avg(gazole_prix),avg(e10_prix),count(*)`
+- **Carburant** : jeu de données « Prix des carburants en France – Flux instantané – v2 » sur [data.economie.gouv.fr](https://data.economie.gouv.fr/explore/dataset/prix-des-carburants-en-france-flux-instantane-v2/), mis à jour toutes les 10 minutes. Exemple : `https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records?where=within_distance(geom, geom'POINT(7.262 43.7102)', 10km)&select=avg(gazole_prix),avg(e10_prix),count(*)` (Nice)
 
 Site statique : HTML, CSS et JavaScript, sans dépendance. Pour le voir en local : `xdg-open index.html`.
 

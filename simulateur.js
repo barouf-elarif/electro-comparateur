@@ -50,34 +50,48 @@
     { id: "scother", price: 0.50, n: { fr: "🚘 Superchargeur Tesla, autre voiture (0,50 €)", en: "🚘 Tesla Supercharger, other car (€0.50)", es: "🚘 Supercargador Tesla, otro coche (0,50 €)" } },
     { id: "perso", price: null, n: { fr: "✏️ Mon prix", en: "✏️ My price", es: "✏️ Mi precio" } }
   ];
-  // Départements (code et nom, comme dans les données des prix des carburants)
-  var DEPS = [
-    ["01", "Ain"], ["02", "Aisne"], ["03", "Allier"], ["04", "Alpes-de-Haute-Provence"],
-    ["05", "Hautes-Alpes"], ["06", "Alpes-Maritimes"], ["07", "Ardèche"], ["08", "Ardennes"],
-    ["09", "Ariège"], ["10", "Aube"], ["11", "Aude"], ["12", "Aveyron"],
-    ["13", "Bouches-du-Rhône"], ["14", "Calvados"], ["15", "Cantal"], ["16", "Charente"],
-    ["17", "Charente-Maritime"], ["18", "Cher"], ["19", "Corrèze"], ["2A", "Corse-du-Sud"],
-    ["2B", "Haute-Corse"], ["21", "Côte-d'Or"], ["22", "Côtes-d'Armor"], ["23", "Creuse"],
-    ["24", "Dordogne"], ["25", "Doubs"], ["26", "Drôme"], ["27", "Eure"],
-    ["28", "Eure-et-Loir"], ["29", "Finistère"], ["30", "Gard"], ["31", "Haute-Garonne"],
-    ["32", "Gers"], ["33", "Gironde"], ["34", "Hérault"], ["35", "Ille-et-Vilaine"],
-    ["36", "Indre"], ["37", "Indre-et-Loire"], ["38", "Isère"], ["39", "Jura"],
-    ["40", "Landes"], ["41", "Loir-et-Cher"], ["42", "Loire"], ["43", "Haute-Loire"],
-    ["44", "Loire-Atlantique"], ["45", "Loiret"], ["46", "Lot"], ["47", "Lot-et-Garonne"],
-    ["48", "Lozère"], ["49", "Maine-et-Loire"], ["50", "Manche"], ["51", "Marne"],
-    ["52", "Haute-Marne"], ["53", "Mayenne"], ["54", "Meurthe-et-Moselle"], ["55", "Meuse"],
-    ["56", "Morbihan"], ["57", "Moselle"], ["58", "Nièvre"], ["59", "Nord"],
-    ["60", "Oise"], ["61", "Orne"], ["62", "Pas-de-Calais"], ["63", "Puy-de-Dôme"],
-    ["64", "Pyrénées-Atlantiques"], ["65", "Hautes-Pyrénées"], ["66", "Pyrénées-Orientales"], ["67", "Bas-Rhin"],
-    ["68", "Haut-Rhin"], ["69", "Rhône"], ["70", "Haute-Saône"], ["71", "Saône-et-Loire"],
-    ["72", "Sarthe"], ["73", "Savoie"], ["74", "Haute-Savoie"], ["75", "Paris"],
-    ["76", "Seine-Maritime"], ["77", "Seine-et-Marne"], ["78", "Yvelines"], ["79", "Deux-Sèvres"],
-    ["80", "Somme"], ["81", "Tarn"], ["82", "Tarn-et-Garonne"], ["83", "Var"],
-    ["84", "Vaucluse"], ["85", "Vendée"], ["86", "Vienne"], ["87", "Haute-Vienne"],
-    ["88", "Vosges"], ["89", "Yonne"], ["90", "Territoire de Belfort"], ["91", "Essonne"],
-    ["92", "Hauts-de-Seine"], ["93", "Seine-Saint-Denis"], ["94", "Val-de-Marne"], ["95", "Val-d'Oise"]
+  // Grandes villes : [identifiant, nom, longitude, latitude du centre]. Prix = moyenne des stations à moins de 10 km.
+  var CITIES = [
+    ["aix", "Aix-en-Provence", 5.4474, 43.5297],
+    ["ajaccio", "Ajaccio", 8.7369, 41.9192],
+    ["amiens", "Amiens", 2.2958, 49.8941],
+    ["angers", "Angers", -0.5632, 47.4784],
+    ["antibes", "Antibes", 7.125, 43.5808],
+    ["bastia", "Bastia", 9.4509, 42.697],
+    ["besancon", "Besançon", 6.0241, 47.2378],
+    ["bordeaux", "Bordeaux", -0.5792, 44.8378],
+    ["brest", "Brest", -4.4861, 48.3904],
+    ["caen", "Caen", -0.3707, 49.1829],
+    ["cannes", "Cannes", 7.0128, 43.5528],
+    ["clermont", "Clermont-Ferrand", 3.087, 45.7772],
+    ["dijon", "Dijon", 5.0415, 47.322],
+    ["grenoble", "Grenoble", 5.7245, 45.1885],
+    ["lehavre", "Le Havre", 0.1079, 49.4944],
+    ["lemans", "Le Mans", 0.1996, 48.0061],
+    ["lille", "Lille", 3.0573, 50.6292],
+    ["limoges", "Limoges", 1.2611, 45.8336],
+    ["lyon", "Lyon", 4.8357, 45.764],
+    ["marseille", "Marseille", 5.3698, 43.2965],
+    ["metz", "Metz", 6.1757, 49.1193],
+    ["montpellier", "Montpellier", 3.8767, 43.6108],
+    ["nantes", "Nantes", -1.5536, 47.2184],
+    ["nice", "Nice", 7.262, 43.7102],
+    ["nimes", "Nîmes", 4.3601, 43.8367],
+    ["orleans", "Orléans", 1.9093, 47.903],
+    ["paris", "Paris", 2.3522, 48.8566],
+    ["perpignan", "Perpignan", 2.8954, 42.6887],
+    ["reims", "Reims", 4.0317, 49.2583],
+    ["rennes", "Rennes", -1.6778, 48.1173],
+    ["rouen", "Rouen", 1.0993, 49.4432],
+    ["saintetienne", "Saint-Étienne", 4.3872, 45.4397],
+    ["strasbourg", "Strasbourg", 7.7521, 48.5734],
+    ["toulon", "Toulon", 5.928, 43.1242],
+    ["toulouse", "Toulouse", 1.4442, 43.6047],
+    ["tours", "Tours", 0.6848, 47.3941]
   ];
-  function depName(code) { var d = DEPS.filter(function (x) { return x[0] === code; })[0]; return d ? d[1] : code; }
+  var RADIUS_KM = 10;
+  function city(id) { return CITIES.filter(function (x) { return x[0] === id; })[0]; }
+  function cityName(id) { var c = city(id); return c ? c[1] : id; }
   var FUEL_API = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records";
   var CO2_ELEC = 0.05;   // kg de CO2 par kWh (électricité française, très bas carbone)
   var TREE = 25;         // kg de CO2 absorbés par un arbre en un an (environ)
@@ -85,7 +99,7 @@
   // Réglages choisis (gardés pour la prochaine visite)
   var cfg = (function () {
     var d = { v: 2, car: "moyenne", bat: 60, conso: 16, ac: 22, dc: 350, start: 20, target: 100, place: "acpub", price: 0.45,
-              dPrice: 1.70, dConso: 6, ePrice: 1.80, eConso: 6.5, home: 0.159, km: 1000, trip: "200", tripKm: 100, dep: "06", live: true };
+              dPrice: 1.70, dConso: 6, ePrice: 1.80, eConso: 6.5, home: 0.159, km: 1000, trip: "200", tripKm: 100, city: "nice", live: true };
     try {
       var s = JSON.parse(localStorage.getItem("sim-cfg") || "{}");
       // anciens réglages (avant les prix de référence de décembre 2026) : on garde tout sauf les prix
@@ -340,9 +354,9 @@
     var place = $(".set-place");
     place.innerHTML = PLACES.map(function (p) { return '<option value="' + p.id + '">' + L(p.n) + "</option>"; }).join("");
     place.value = cfg.place; if (!place.value) { cfg.place = "perso"; place.value = "perso"; }
-    $$(".set-dep").forEach(function (sel) {
-      if (!sel.options.length) sel.innerHTML = DEPS.map(function (d) { return '<option value="' + d[0] + '">' + d[0] + " · " + d[1] + "</option>"; }).join("");
-      sel.value = cfg.dep; if (!sel.value) { cfg.dep = "06"; sel.value = "06"; }
+    $$(".set-city").forEach(function (sel) {
+      if (!sel.options.length) sel.innerHTML = CITIES.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + "</option>"; }).join("");
+      sel.value = cfg.city; if (!sel.value) { cfg.city = "nice"; sel.value = "nice"; }
     });
     $$(".set-km, .set-km2").forEach(function (r) { r.value = cfg.km; });
     $$(".out-km").forEach(function (o) { o.textContent = cfg.km + " km"; });
@@ -382,7 +396,7 @@
     if (el.matches(".set-place")) { cfg.place = el.value; var pl = PLACES.filter(function (x) { return x.id === cfg.place; })[0]; if (pl && pl.price !== null) cfg.price = pl.price; }
     if (el.matches(".set-price")) { cfg.price = readNum(el, 0, 2, 0.45); var same = PLACES.filter(function (x) { return x.id === cfg.place; })[0]; if (!same || same.price !== cfg.price) cfg.place = "perso"; }
     if (el.matches(".set-dprice, .set-eprice")) { cfg.live = false; fuelLive = null; }
-    if (el.matches(".set-dep")) { cfg.dep = el.value; cfg.live = true; fuelLive = null; fetchFuel(); }
+    if (el.matches(".set-city")) { cfg.city = el.value; cfg.live = true; fuelLive = null; fetchFuel(); }
     if (el.matches(".set-dprice")) cfg.dPrice = readNum(el, 0.5, 4, 1.7);
     if (el.matches(".set-dconso")) cfg.dConso = readNum(el, 2, 20, 6);
     if (el.matches(".set-eprice")) cfg.ePrice = readNum(el, 0.5, 4, 1.8);
@@ -407,29 +421,29 @@
   root.addEventListener("change", function (e) { if (e.target.matches && e.target.matches("select")) onSetting(e); });
 
   // ---------- Prix du carburant en direct (open data de l'État : prix-carburants.gouv.fr) ----------
-  // Prix réels du jour : moyenne de toutes les stations du département choisi.
+  // Prix réels du jour : moyenne des stations à moins de 10 km du centre de la ville choisie.
   var fuelLive = null, fuelBusy = false;
   function getJSON(params) {
     var q = Object.keys(params).map(function (k) { return k + "=" + encodeURIComponent(params[k]); }).join("&");
     return fetch(FUEL_API + "?" + q).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
   function fetchFuel() {
-    var dep = cfg.dep;
-    if (!/^(\d{2}|2A|2B)$/.test(dep)) return;
+    var dep = cfg.city, c = city(dep);
+    if (!c) return;
     fuelBusy = true; paintFuelLive(); renderVerdict();
-    getJSON({ where: 'code_departement="' + dep + '"', select: "avg(gazole_prix) as g, avg(e10_prix) as e10, avg(sp95_prix) as sp95, count(*) as n, max(gazole_maj) as maj", limit: 1 }).then(function (d) {
+    getJSON({ where: "within_distance(geom, geom'POINT(" + c[2] + " " + c[3] + ")', " + RADIUS_KM + "km)", select: "avg(gazole_prix) as g, avg(e10_prix) as e10, avg(sp95_prix) as sp95, count(*) as n, max(gazole_maj) as maj", limit: 1 }).then(function (d) {
       var a = (d.results || [])[0];
       fuelBusy = false;
-      if (dep !== cfg.dep || !cfg.live) return;   // le département a changé entre-temps, ou prix saisis à la main
+      if (dep !== cfg.city || !cfg.live) return;   // la ville a changé entre-temps, ou prix saisis à la main
       if (!a || !a.n || !(a.g || a.e10 || a.sp95)) { fuelLive = { none: true }; defaultFuel(); return; }
-      fuelLive = { n: a.n, maj: a.maj || "", where: depName(dep) };
+      fuelLive = { n: a.n, maj: a.maj || "", where: cityName(dep) };
       if (a.g) cfg.dPrice = Math.round(a.g * 1000) / 1000;
       if (a.e10 || a.sp95) cfg.ePrice = Math.round((a.e10 || a.sp95) * 1000) / 1000;
       saveCfg();
       paintSettings(); render(); renderMonth(); renderTimes(); renderTrip();
     }).catch(function () {
       fuelBusy = false;
-      if (dep !== cfg.dep || !cfg.live) return;
+      if (dep !== cfg.city || !cfg.live) return;
       fuelLive = { error: true }; defaultFuel();
     });
   }
@@ -444,11 +458,11 @@
     else if (fuelBusy) txt = L({ fr: "⏳ Recherche des prix à la pompe…", en: "⏳ Looking up pump prices…", es: "⏳ Buscando los precios en el surtidor…" });
     else if (!f) txt = "";
     else if (f.error) txt = L({ fr: "⚠️ Prix en direct indisponibles pour l’instant : valeurs par défaut.", en: "⚠️ Live prices unavailable right now: using default values.", es: "⚠️ Precios en directo no disponibles por ahora: valores por defecto." });
-    else if (f.none) txt = L({ fr: "⚠️ Aucune station trouvée dans ce département : valeurs par défaut.", en: "⚠️ No station found in this department: using default values.", es: "⚠️ No se encontró ninguna estación en este departamento: valores por defecto." });
+    else if (f.none) txt = L({ fr: "⚠️ Aucune station trouvée autour de cette ville : valeurs par défaut.", en: "⚠️ No station found around this city: using default values.", es: "⚠️ No se encontró ninguna estación alrededor de esta ciudad: valores por defecto." });
     else {
       var date = f.maj ? new Date(f.maj).toLocaleDateString(html.lang === "en" ? "en-GB" : html.lang, { day: "numeric", month: "long" }) : "";
       var st = f.n + " " + L(f.n > 1 ? { fr: "stations", en: "stations", es: "estaciones" } : { fr: "station", en: "station", es: "estación" });
-      txt = L({ fr: "📍 Prix réels à la pompe, ", en: "📍 Real pump prices, ", es: "📍 Precios reales en el surtidor, " }) + f.where + " (" + L({ fr: "moyenne de ", en: "average of ", es: "media de " }) + st + ")" +
+      txt = L({ fr: "📍 Prix réels à la pompe, ", en: "📍 Real pump prices, ", es: "📍 Precios reales en el surtidor, " }) + f.where + " (" + L({ fr: "moyenne de ", en: "average of ", es: "media de " }) + st + L({ fr: " à moins de ", en: " within ", es: " a menos de " }) + RADIUS_KM + " km)" +
             (date ? L({ fr: ", mis à jour le ", en: ", updated ", es: ", actualizado el " }) + date : "") + L({ fr: " · source : prix-carburants.gouv.fr", en: " · source: prix-carburants.gouv.fr", es: " · fuente: prix-carburants.gouv.fr" });
     }
     box.textContent = txt;
@@ -496,7 +510,7 @@
     renderVerdict();
   }
 
-  // ---------- Bandeau « Ça vaut le coup ? » : l'économie sur un an, avec les vrais prix du département ----------
+  // ---------- Bandeau « Ça vaut le coup ? » : l'économie sur un an, avec les vrais prix de la ville ----------
   function renderVerdict() {
     var box = $(".verdict"); if (!box) return;
     var c = car(), m = compare(cfg.km / 100 * c.conso);
@@ -504,7 +518,7 @@
     var homeYear = (cheapFuel - m.home) * 12, pubYear = (cheapFuel - m.elec) * 12;
     var co2 = (Math.min(m.co2Fuel, m.co2Ess) - m.co2Elec) * 12;
     var e = carEntry(), carName = e.g === "perso" ? L({ fr: "ta voiture", en: "your car", es: "tu coche" }) : L(e.n);
-    var where = depName(cfg.dep), live = cfg.live && fuelLive && fuelLive.n;
+    var where = cityName(cfg.city), live = cfg.live && fuelLive && fuelLive.n;
     box.classList.toggle("loading", !!(cfg.live && fuelBusy));
     $(".v-big").textContent = money(Math.max(0, homeYear));
     $(".v-5y").textContent = money(Math.max(0, homeYear * 5));
@@ -520,9 +534,9 @@
       return;
     }
     $(".v-ctx").textContent = L({
-      fr: "Avec " + carName + ", " + cfg.km + " km par mois, " + (live ? "aux prix réels du jour dans ce département (" + where + ")" : "aux prix moyens du carburant") + ", en rechargeant à la maison en heures creuses :",
-      en: "With " + carName + ", " + cfg.km + " km a month, " + (live ? "at today’s real prices in this department (" + where + ")" : "at average fuel prices") + ", charging at home off-peak:",
-      es: "Con " + carName + ", " + cfg.km + " km al mes, " + (live ? "a los precios reales de hoy en este departamento (" + where + ")" : "a precios medios del combustible") + ", cargando en casa en horas valle:"
+      fr: "Avec " + carName + ", " + cfg.km + " km par mois, " + (live ? "aux prix réels du jour à " + where : "aux prix moyens du carburant") + ", en rechargeant à la maison en heures creuses :",
+      en: "With " + carName + ", " + cfg.km + " km a month, " + (live ? "at today’s real prices in " + where : "at average fuel prices") + ", charging at home off-peak:",
+      es: "Con " + carName + ", " + cfg.km + " km al mes, " + (live ? "a los precios reales de hoy en " + where : "a precios medios del combustible") + ", cargando en casa en horas valle:"
     });
   }
 
