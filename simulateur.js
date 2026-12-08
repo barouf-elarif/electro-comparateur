@@ -431,12 +431,13 @@
     var dep = cfg.city, c = city(dep);
     if (!c) return;
     fuelBusy = true; paintFuelLive(); renderVerdict();
-    getJSON({ where: "within_distance(geom, geom'POINT(" + c[2] + " " + c[3] + ")', " + RADIUS_KM + "km)", select: "avg(gazole_prix) as g, avg(e10_prix) as e10, avg(sp95_prix) as sp95, count(*) as n, max(gazole_maj) as maj", limit: 1 }).then(function (d) {
+    getJSON({ where: "within_distance(geom, geom'POINT(" + c[2] + " " + c[3] + ")', " + RADIUS_KM + "km)", select: "avg(gazole_prix) as g, min(gazole_prix) as gmin, count(gazole_prix) as gn, avg(sp98_prix) as sp98, min(sp98_prix) as sp98min, count(sp98_prix) as sp98n, avg(e10_prix) as e10, min(e10_prix) as e10min, count(e10_prix) as e10n, avg(sp95_prix) as sp95, count(*) as n, max(gazole_maj) as maj", limit: 1 }).then(function (d) {
       var a = (d.results || [])[0];
       fuelBusy = false;
       if (dep !== cfg.city || !cfg.live) return;   // la ville a changé entre-temps, ou prix saisis à la main
       if (!a || !a.n || !(a.g || a.e10 || a.sp95)) { fuelLive = { none: true }; defaultFuel(); return; }
-      fuelLive = { n: a.n, maj: a.maj || "", where: cityName(dep) };
+      fuelLive = { n: a.n, maj: a.maj || "", where: cityName(dep),
+                   pump: [["gazole", a.g, a.gmin, a.gn], ["sp98", a.sp98, a.sp98min, a.sp98n], ["e10", a.e10, a.e10min, a.e10n]] };
       if (a.g) cfg.dPrice = Math.round(a.g * 1000) / 1000;
       if (a.e10 || a.sp95) cfg.ePrice = Math.round((a.e10 || a.sp95) * 1000) / 1000;
       saveCfg();
@@ -510,6 +511,27 @@
     renderVerdict();
   }
 
+  // ---------- Prix au litre à la pompe dans la ville choisie (gazole, SP98, E10) ----------
+  function perLitre(x) { return html.lang === "en" ? "€" + num(x, 3) + "/L" : num(x, 3) + " €/L"; }
+  function renderPump(where) {
+    var box = $(".v-pump"); if (!box) return;
+    var f = cfg.live ? fuelLive : null;
+    box.hidden = !(cfg.live && (fuelBusy || (f && f.pump)));
+    if (box.hidden) return;
+    $(".v-pump-where").textContent = where;
+    var date = f && f.maj && !fuelBusy ? new Date(f.maj).toLocaleDateString(html.lang === "en" ? "en-GB" : html.lang, { day: "numeric", month: "long" }) : "";
+    $(".v-pump-date").textContent = date ? L({ fr: "mis à jour le ", en: "updated ", es: "actualizado el " }) + date : "";
+    ["gazole", "sp98", "e10"].forEach(function (id) {
+      var tile = $('.v-pump-grid [data-fuel="' + id + '"]');
+      var p = f && f.pump && !fuelBusy ? f.pump.filter(function (x) { return x[0] === id; })[0] : null;
+      var ok = p && p[1];
+      tile.querySelector(".p-avg").textContent = fuelBusy ? "…" : ok ? perLitre(p[1]) : L({ fr: "pas vendu ici", en: "not sold here", es: "no se vende aquí" });
+      tile.querySelector(".p-min").textContent = ok && p[2] ? L({ fr: "dès ", en: "from ", es: "desde " }) + perLitre(p[2]) : "";
+      tile.querySelector(".p-n").textContent = ok ? p[3] + " " + L(p[3] > 1 ? { fr: "stations", en: "stations", es: "estaciones" } : { fr: "station", en: "station", es: "estación" }) : "";
+      tile.classList.toggle("off", !fuelBusy && !ok);
+    });
+  }
+
   // ---------- Bandeau « Ça vaut le coup ? » : l'économie sur un an, avec les vrais prix de la ville ----------
   function renderVerdict() {
     var box = $(".verdict"); if (!box) return;
@@ -520,6 +542,7 @@
     var e = carEntry(), carName = e.g === "perso" ? L({ fr: "ta voiture", en: "your car", es: "tu coche" }) : L(e.n);
     var where = cityName(cfg.city), live = cfg.live && fuelLive && fuelLive.n;
     box.classList.toggle("loading", !!(cfg.live && fuelBusy));
+    renderPump(where);
     $(".v-big").textContent = money(Math.max(0, homeYear));
     $(".v-5y").textContent = money(Math.max(0, homeYear * 5));
     $(".v-co2").textContent = co2 >= 1000 ? num(co2 / 1000, 1) + " t" : Math.round(co2) + " kg";
