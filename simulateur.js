@@ -235,8 +235,11 @@
     $(".sim-soc").textContent = Math.floor(soc) + " %";
     $(".sim-time").textContent = fmtTime(minutes);
     $(".sim-power-select select").disabled = !plug || state === "done";
-    var x = compare(energy);
+    // tant qu'aucune énergie n'est chargée, on montre la charge prévue (batterie au départ → objectif)
+    var planned = energy <= 0, c0 = car();
+    var x = compare(planned ? c0.bat * (cfg.target - cfg.start) / 100 : energy);
     $(".cmp-km").textContent = Math.round(x.km) + " km";
+    $(".cmp-plan").textContent = planned ? L({ fr: "prévu ", en: "planned ", es: "previsto " }) + t.span(cfg.start, cfg.target) : "";
     $(".cmp-elec").textContent = euro(x.elec);
     $(".cmp-diesel").textContent = euro(x.fuel);
     $(".cmp-home").textContent = euro(x.home);
@@ -379,7 +382,7 @@
     if (el.matches(".set-place")) { cfg.place = el.value; var pl = PLACES.filter(function (x) { return x.id === cfg.place; })[0]; if (pl && pl.price !== null) cfg.price = pl.price; }
     if (el.matches(".set-price")) { cfg.price = readNum(el, 0, 2, 0.45); var same = PLACES.filter(function (x) { return x.id === cfg.place; })[0]; if (!same || same.price !== cfg.price) cfg.place = "perso"; }
     if (el.matches(".set-dprice, .set-eprice")) { cfg.live = false; fuelLive = null; }
-    if (el.matches(".set-dep")) { cfg.dep = el.value; cfg.live = true; fetchFuel(); }
+    if (el.matches(".set-dep")) { cfg.dep = el.value; cfg.live = true; fuelLive = null; fetchFuel(); }
     if (el.matches(".set-dprice")) cfg.dPrice = readNum(el, 0.5, 4, 1.7);
     if (el.matches(".set-dconso")) cfg.dConso = readNum(el, 2, 20, 6);
     if (el.matches(".set-eprice")) cfg.ePrice = readNum(el, 0.5, 4, 1.8);
@@ -413,20 +416,26 @@
   function fetchFuel() {
     var dep = cfg.dep;
     if (!/^(\d{2}|2A|2B)$/.test(dep)) return;
-    fuelBusy = true; paintFuelLive();
+    fuelBusy = true; paintFuelLive(); renderVerdict();
     getJSON({ where: 'code_departement="' + dep + '"', select: "avg(gazole_prix) as g, avg(e10_prix) as e10, avg(sp95_prix) as sp95, count(*) as n, max(gazole_maj) as maj", limit: 1 }).then(function (d) {
       var a = (d.results || [])[0];
       fuelBusy = false;
       if (dep !== cfg.dep || !cfg.live) return;   // le département a changé entre-temps, ou prix saisis à la main
-      if (!a || !a.n || !(a.g || a.e10 || a.sp95)) { fuelLive = { none: true }; paintFuelLive(); return; }
+      if (!a || !a.n || !(a.g || a.e10 || a.sp95)) { fuelLive = { none: true }; defaultFuel(); return; }
       fuelLive = { n: a.n, maj: a.maj || "", where: depName(dep) };
       if (a.g) cfg.dPrice = Math.round(a.g * 1000) / 1000;
       if (a.e10 || a.sp95) cfg.ePrice = Math.round((a.e10 || a.sp95) * 1000) / 1000;
       saveCfg();
       paintSettings(); render(); renderMonth(); renderTimes(); renderTrip();
     }).catch(function () {
-      fuelBusy = false; fuelLive = { error: true }; paintFuelLive();
+      fuelBusy = false;
+      if (dep !== cfg.dep || !cfg.live) return;
+      fuelLive = { error: true }; defaultFuel();
     });
+  }
+  function defaultFuel() {
+    cfg.dPrice = FUELS.diesel.price; cfg.ePrice = FUELS.essence.price; saveCfg();
+    paintSettings(); render(); renderMonth(); renderTimes(); renderTrip();
   }
   function paintFuelLive() {
     var box = $(".fuel-live"); if (!box) return;
@@ -496,6 +505,7 @@
     var co2 = (Math.min(m.co2Fuel, m.co2Ess) - m.co2Elec) * 12;
     var e = carEntry(), carName = e.g === "perso" ? L({ fr: "ta voiture", en: "your car", es: "tu coche" }) : L(e.n);
     var where = depName(cfg.dep), live = cfg.live && fuelLive && fuelLive.n;
+    box.classList.toggle("loading", !!(cfg.live && fuelBusy));
     $(".v-big").textContent = money(Math.max(0, homeYear));
     $(".v-5y").textContent = money(Math.max(0, homeYear * 5));
     $(".v-co2").textContent = co2 >= 1000 ? num(co2 / 1000, 1) + " t" : Math.round(co2) + " kg";
@@ -505,6 +515,10 @@
     $(".v-fuel").textContent = money(m.fuel) + " / " + money(m.ess);
     $(".v-home").textContent = money(m.home);
     $(".v-elec").textContent = money(m.elec);
+    if (cfg.live && fuelBusy) {
+      $(".v-ctx").textContent = L({ fr: "⏳ Recherche des prix réels à la pompe (" + where + ")…", en: "⏳ Looking up real pump prices (" + where + ")…", es: "⏳ Buscando los precios reales en el surtidor (" + where + ")…" });
+      return;
+    }
     $(".v-ctx").textContent = L({
       fr: "Avec " + carName + ", " + cfg.km + " km par mois, " + (live ? "aux prix réels du jour dans ce département (" + where + ")" : "aux prix moyens du carburant") + ", en rechargeant à la maison en heures creuses :",
       en: "With " + carName + ", " + cfg.km + " km a month, " + (live ? "at today’s real prices in this department (" + where + ")" : "at average fuel prices") + ", charging at home off-peak:",

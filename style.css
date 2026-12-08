@@ -323,3 +323,5 @@ main.container { margin-top: -24px; padding-top: 0; }
 .v-field select, .v-field input[type=range] { display: block; width: 100%; margin-top: 4px; }
 .v-row { display: block; }
 .v-row b { float: right; margin-left: 10px; }
+.cmp-plan { font-size: .8rem; color: var(--muted); font-weight: 400; }
+.verdict.loading .v-main, .verdict.loading .v-pub-line { opacity: .45; transition: opacity .2s; }
