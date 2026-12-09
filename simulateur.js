@@ -4,7 +4,8 @@
 // Réglages : la voiture (ou une voiture personnalisée), la batterie au départ, l'objectif, le prix à la borne.
 // Comparatifs : diesel ou essence, coût aux 100 km, CO₂, par mois / an / 5 ans, temps de charge selon la puissance, trajets.
 (function () {
-  var root = document.getElementById("simulateur");
+  // le comparateur et le simulateur sont deux sections de la même page (dans #app)
+  var root = document.getElementById("app") || document.getElementById("simulateur");
   if (!root) return;
   var html = document.documentElement;
   var $ = function (sel) { return root.querySelector(sel); };
@@ -596,13 +597,18 @@
   }
 
   // ---------- Onglets du comparatif (l'onglet choisi est gardé) ----------
-  function showTab(name) {
-    $$(".cmp-tabs [data-tab]").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === name ? "true" : "false"); });
-    $$(".cmp-panel").forEach(function (p) { p.hidden = p.dataset.panel !== name; });
-    try { localStorage.setItem("sim-tab", name); } catch (e) {}
+  // Chaque section a ses propres onglets (comparateur : mois / trajet ; simulateur : cette charge / temps)
+  function showTab(box, name) {
+    box.querySelectorAll(".cmp-tabs [data-tab]").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === name ? "true" : "false"); });
+    box.querySelectorAll(".cmp-panel").forEach(function (p) { p.hidden = p.dataset.panel !== name; });
+    try { localStorage.setItem("sim-tab-" + box.dataset.group, name); } catch (e) {}
   }
-  $$(".cmp-tabs [data-tab]").forEach(function (b) { b.addEventListener("click", function () { showTab(b.dataset.tab); }); });
-  (function () { var s = null; try { s = localStorage.getItem("sim-tab"); } catch (e) {} if (s && $('.cmp-panel[data-panel="' + s + '"]')) showTab(s); })();
+  $$(".sim-compare").forEach(function (box) {
+    box.querySelectorAll(".cmp-tabs [data-tab]").forEach(function (b) { b.addEventListener("click", function () { showTab(box, b.dataset.tab); }); });
+    var saved = null; try { saved = localStorage.getItem("sim-tab-" + box.dataset.group); } catch (e) {}
+    var first = box.querySelector(".cmp-tabs [data-tab]").dataset.tab;
+    showTab(box, saved && box.querySelector('.cmp-panel[data-panel="' + saved + '"]') ? saved : first);
+  });
 
   // Changement de langue : réécrire les textes
   new MutationObserver(function () {

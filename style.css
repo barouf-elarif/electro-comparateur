@@ -355,3 +355,9 @@ main.container { margin-top: -24px; padding-top: 0; }
 .v-block-save { margin: 0 0 18px; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, var(--card)), var(--card) 70%); border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
 .v-block-save .v-car-name { color: var(--accent); }
 .v-block-save.loading .v-main, .v-block-save.loading .v-pub-line { opacity: .45; transition: opacity .2s; }
+
+/* ---- Deux sections : comparateur, puis simulateur ---- */
+#comparateur .sim-settings { margin-top: 14px; }
+#comparateur .sim-compare { margin-top: 0; }
+#comparateur .sim-note { margin-top: 12px; }
+.sim-mini { margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
