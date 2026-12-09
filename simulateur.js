@@ -334,15 +334,16 @@
 
   // ---------- Réglages ----------
   // Menu des voitures en deux groupes : Tesla, ou une autre marque
+  // Deux menus « Voiture » (simulateur et comparateur) : même liste, même choix
   function fillCars() {
-    var sel = $(".set-car");
-    sel.innerHTML = GROUPS.map(function (gr) {
+    var opts = GROUPS.map(function (gr) {
       return '<optgroup label="' + L(gr.n) + '">' + CARS.filter(function (c) { return c.g === gr.g; }).map(function (c) {
         return '<option value="' + c.id + '">' + L(c.n) + "</option>";
       }).join("") + "</optgroup>";
     }).join("");
-    sel.value = cfg.car;
-    if (!sel.value) { cfg.car = "moyenne"; sel.value = "moyenne"; }
+    $$(".set-car").forEach(function (sel) { sel.innerHTML = opts; });
+    if (!CARS.some(function (c) { return c.id === cfg.car; })) cfg.car = "moyenne";
+    $$(".set-car").forEach(function (sel) { sel.value = cfg.car; });
   }
   function carEntry() { return CARS.filter(function (c) { return c.id === cfg.car; })[0] || CARS[0]; }
   function paintSettings() {
@@ -352,6 +353,7 @@
     $(".set-start").value = cfg.start; $(".out-start").textContent = cfg.start + " %";
     $(".set-target").value = cfg.target; $(".out-target").textContent = cfg.target + " %";
     $(".set-price").value = cfg.price;
+    $$(".set-car").forEach(function (sel) { sel.value = cfg.car; });
     var place = $(".set-place");
     place.innerHTML = PLACES.map(function (p) { return '<option value="' + p.id + '">' + L(p.n) + "</option>"; }).join("");
     place.value = cfg.place; if (!place.value) { cfg.place = "perso"; place.value = "perso"; }
