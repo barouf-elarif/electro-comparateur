@@ -8,6 +8,7 @@ Simulateur de recharge de voiture électrique, réalisé par **Elarif Barouf** p
 
 - Choisir sa voiture (ou une voiture personnalisée), la batterie au départ, l'objectif et le prix à la borne.
 - Suivre les étapes d'une vraie recharge : passer le badge, brancher (Type 2 en AC ou Combo CCS2 en DC), démarrer, suivre la charge en direct, arrêter et libérer la borne.
+- Comparer chaque voiture électrique avec une thermique similaire (par exemple Peugeot e-208 et Peugeot 208 essence ou diesel), avec sa vraie consommation.
 - Comparer avec le diesel et l'essence : coût de la charge, par mois, par an et sur 5 ans, CO₂ évité, temps de charge et trajets.
 - Choisir où l'on charge : à la maison en heures creuses, borne publique AC, charge rapide DC en ville ou sur l'autoroute, Superchargeur Tesla (avec une Tesla ou une autre voiture). Le prix au kWh change tout seul.
 - Prix du carburant **réels, du jour** : on choisit sa ville parmi les grandes villes de France et le simulateur prend la moyenne des stations à moins de 10 km du centre, grâce à l'API ouverte de l'État.

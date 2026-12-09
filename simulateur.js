@@ -29,6 +29,30 @@
     { id: "spring", g: "autre", n: "Dacia Spring", bat: 27, conso: 14, ac: 7, dc: 30 },
     { id: "perso", g: "perso", n: { fr: "Personnalisée…", en: "Custom…", es: "Personalizado…" }, bat: 60, conso: 16, ac: 11, dc: 150 }
   ];
+  // Thermique similaire à chaque voiture électrique : [version, consommation en L/100 km] en essence et en diesel.
+  // Consommations mixtes approximatives (cycle WLTP). Pour une nouvelle voiture : ajouter une ligne avec le même identifiant.
+  var TWINS = {
+    moyenne:  { n: { fr: "Voiture thermique moyenne", en: "Average fuel car", es: "Coche de combustión medio" }, e: ["", 6.5], d: ["", 6] },
+    model3:   { n: "BMW Série 3", e: ["320i", 6.6], d: ["320d", 5.0] },
+    model3lr: { n: "BMW Série 3", e: ["320i", 6.6], d: ["320d", 5.0] },
+    modely:   { n: "BMW X3", e: ["20", 7.8], d: ["20d", 5.8] },
+    models:   { n: "Mercedes Classe E", e: ["E 200", 7.5], d: ["E 220 d", 5.3] },
+    zoe:      { n: "Renault Clio", e: ["TCe 90", 5.6], d: ["Blue dCi 100", 4.3] },
+    megane:   { n: "Renault Mégane", e: ["TCe 140", 6.4], d: ["Blue dCi 115", 4.8] },
+    e208:     { n: "Peugeot 208", e: ["PureTech 100", 5.5], d: ["BlueHDi 100", 4.3] },
+    id3:      { n: "Volkswagen Golf", e: ["1.5 TSI 130", 6.0], d: ["2.0 TDI 115", 4.8] },
+    mg4:      { n: "Kia Ceed", e: ["1.5 T-GDi 140", 6.3], d: ["1.6 CRDi 136", 4.8] },
+    ioniq5:   { n: "Hyundai Tucson", e: ["1.6 T-GDi 150", 7.4], d: ["1.6 CRDi 136", 5.6] },
+    ev6:      { n: "Kia Sportage", e: ["1.6 T-GDi 150", 7.3], d: ["1.6 CRDi 136", 5.5] },
+    "500e":   { n: "Fiat 500", e: ["1.0 Hybrid 70", 5.3], d: ["1.3 Multijet 95", 4.2] },
+    spring:   { n: "Dacia Sandero", e: ["TCe 90", 5.7], d: ["Blue dCi 95", 4.3] }
+  };
+  // Choisir une voiture électrique règle la consommation de sa jumelle thermique (on peut ensuite la changer à la main)
+  function applyTwin() {
+    var t = TWINS[cfg.car];
+    if (t) { cfg.eConso = t.e[1]; cfg.dConso = t.d[1]; }
+    cfg.twinEdited = false;
+  }
   var GROUPS = [
     { g: "tesla", n: "Tesla" },
     { g: "autre", n: { fr: "Autres marques", en: "Other brands", es: "Otras marcas" } },
@@ -100,7 +124,7 @@
   // Réglages choisis (gardés pour la prochaine visite)
   var cfg = (function () {
     var d = { v: 2, car: "moyenne", bat: 60, conso: 16, ac: 22, dc: 350, start: 20, target: 100, place: "acpub", price: 0.45,
-              dPrice: 1.70, dConso: 6, ePrice: 1.80, eConso: 6.5, home: 0.159, km: 1000, trip: "200", tripKm: 100, city: "nice", live: true };
+              dPrice: 1.70, dConso: 6, ePrice: 1.80, eConso: 6.5, home: 0.159, km: 1000, trip: "200", tripKm: 100, city: "nice", live: true, twinEdited: false };
     try {
       var s = JSON.parse(localStorage.getItem("sim-cfg") || "{}");
       // anciens réglages (avant les prix de référence de décembre 2026) : on garde tout sauf les prix
@@ -389,6 +413,7 @@
       cfg.car = el.value;
       var c = CARS.filter(function (x) { return x.id === cfg.car; })[0];
       if (cfg.car !== "perso" && c) { cfg.bat = c.bat; cfg.conso = c.conso; cfg.ac = c.ac; cfg.dc = c.dc; }
+      applyTwin();
     }
     if (el.matches(".set-bat")) cfg.bat = readNum(el, 15, 130, 60);
     if (el.matches(".set-conso")) cfg.conso = readNum(el, 10, 35, 16);
@@ -401,6 +426,7 @@
     if (el.matches(".set-dprice, .set-eprice")) { cfg.live = false; fuelLive = null; }
     if (el.matches(".set-city")) { cfg.city = el.value; cfg.live = true; fuelLive = null; fetchFuel(); }
     if (el.matches(".set-dprice")) cfg.dPrice = readNum(el, 0.5, 4, 1.7);
+    if (el.matches(".set-dconso, .set-econso")) cfg.twinEdited = true;
     if (el.matches(".set-dconso")) cfg.dConso = readNum(el, 2, 20, 6);
     if (el.matches(".set-eprice")) cfg.ePrice = readNum(el, 0.5, 4, 1.8);
     if (el.matches(".set-econso")) cfg.eConso = readNum(el, 2, 20, 6.5);
@@ -535,6 +561,17 @@
     });
   }
 
+  // ---------- La thermique comparée (affichée dans « Ce que tu économises ») ----------
+  function lPer100(x) { return num(x, x % 1 ? 1 : 0) + " L/100 km"; }
+  function renderTwin() {
+    var box = $(".v-twin"); if (!box) return;
+    var t = TWINS[cfg.car], e = L({ fr: "essence", en: "petrol", es: "gasolina" }), d = L({ fr: "diesel", en: "diesel", es: "diésel" });
+    var name = t && !cfg.twinEdited ? L(t.n) : L({ fr: "une thermique avec ta consommation", en: "a fuel car with your consumption", es: "un coche de combustión con tu consumo" });
+    var ver = function (v) { return t && !cfg.twinEdited && v ? v + ", " : ""; };
+    $(".v-twin-name").textContent = name;
+    $(".v-twin-detail").textContent = "(" + ver(t && t.e[0]) + e + " " + lPer100(cfg.eConso) + " · " + ver(t && t.d[0]) + d + " " + lPer100(cfg.dConso) + ")";
+  }
+
   // ---------- Bandeau « Ça vaut le coup ? » : l'économie sur un an, avec les vrais prix de la ville ----------
   function renderVerdict() {
     var box = $(".verdict"); if (!box) return;
@@ -544,6 +581,7 @@
     var co2 = (Math.min(m.co2Fuel, m.co2Ess) - m.co2Elec) * 12;
     var e = carEntry(), carName = e.g === "perso" ? L({ fr: "ta voiture", en: "your car", es: "tu coche" }) : L(e.n);
     $(".v-car-name").textContent = carName;
+    renderTwin();
     var where = cityName(cfg.city), live = cfg.live && fuelLive && fuelLive.n;
     box.classList.toggle("loading", !!(cfg.live && fuelBusy));
     var save = $(".v-block-save"); if (save) save.classList.toggle("loading", !!(cfg.live && fuelBusy));
@@ -621,6 +659,7 @@
   // Firefox se souvient de l'état des champs quand on recharge la page (F5), même s'ils étaient grisés :
   // on remet tous les réglages actifs au démarrage (sinon le menu « Voiture » pouvait rester bloqué)
   $$(".sim-settings select, .sim-settings input, .sim-compare select, .sim-compare input, .sim-speed-sel").forEach(function (el) { el.disabled = false; });
+  if (!cfg.twinEdited) applyTwin();
   fillCars(); paintSettings();
   reset(); render(); renderMonth(); renderTimes(); renderTrip();
   if (cfg.live) fetchFuel();

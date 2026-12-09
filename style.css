@@ -361,3 +361,7 @@ main.container { margin-top: -24px; padding-top: 0; }
 #comparateur .sim-compare { margin-top: 0; }
 #comparateur .sim-note { margin-top: 12px; }
 .sim-mini { margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+
+.v-twin { margin: 4px 0 0; font-size: .95rem; }
+.v-twin-name { color: var(--heading); }
+.v-twin-detail { color: var(--muted); font-size: .88rem; }
