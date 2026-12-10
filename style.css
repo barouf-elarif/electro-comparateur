@@ -392,3 +392,13 @@ main.container { margin-top: -24px; padding-top: 0; }
 .foot-col a { color: var(--accent); font-weight: 700; text-decoration: none; }
 .foot-col a:hover { text-decoration: underline; }
 @media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; } }
+
+/* Bouton « Tout réinitialiser » (pied de page) */
+.foot-reset { margin: 18px auto 0; text-align: center; }
+.reset-all { font: inherit; font-size: .85rem; font-weight: 700; color: var(--muted); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
+.reset-all:hover { color: var(--accent); border-color: var(--accent); }
+
+/* Second bouton « Réinitialiser » : en haut à droite de la première section */
+#simulateur { position: relative; }
+.reset-top { position: absolute; top: 18px; right: 18px; padding: 5px 12px; }
+@media (max-width: 560px) { .reset-top { top: 12px; right: 12px; } #simulateur h2 { padding-right: 120px; } }

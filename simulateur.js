@@ -525,6 +525,15 @@
     if (typing) typing.value = keep;
     render(); renderMonth(); renderTimes(); renderTrip();
   }
+  // Tout réinitialiser : réglages, prix et onglets reviennent à l'état du premier démarrage (la langue et le thème sont gardés)
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".reset-all")) return;
+    try {
+      Object.keys(localStorage).filter(function (k) { return k === "sim-cfg" || k.indexOf("sim-tab-") === 0; })
+        .forEach(function (k) { localStorage.removeItem(k); });
+    } catch (err) {}
+    location.reload();
+  });
   root.addEventListener("click", function (e) {
     if (!e.target.closest || !e.target.closest(".kwh-reset")) return;
     PLACES.forEach(function (p) { cfg.prices[p.id] = p.price; });
