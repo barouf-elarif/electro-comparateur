@@ -402,3 +402,4 @@ main.container { margin-top: -24px; padding-top: 0; }
 #simulateur { position: relative; }
 .reset-top { position: absolute; top: 18px; right: 18px; padding: 5px 12px; }
 @media (max-width: 560px) { .reset-top { top: 12px; right: 12px; } #simulateur h2 { padding-right: 120px; } }
+.sim-btn[hidden] { display: none; }

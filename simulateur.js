@@ -343,6 +343,9 @@
       state === "charging" ? Math.round(power) + "kW" : "✓";
     var can = { badge: state === "idle" || state === "done", plug: state === "auth", start: state === "plugged", stop: state === "charging" || state === "full" };
     $$(".sim-btn").forEach(function (b) { b.disabled = !can[b.dataset.act]; });
+    // un seul connecteur : celui du lieu de charge choisi (AC à la maison et aux bornes publiques AC, DC pour la charge rapide)
+    var kind = placeKind();
+    $$('.sim-btn[data-plug]').forEach(function (b) { b.hidden = !!kind && b.dataset.plug !== kind; });
     $$(".sim-steps li").forEach(function (li) { li.classList.toggle("sim-current", !!can[li.dataset.step]); });
     var badge = $('[data-act="badge"]');
     if (state === "done") { badge.dataset.restart = "1"; badge.setAttribute("data-label", t.restart); }
@@ -464,6 +467,8 @@
     return t.id === "perso" ? L({ fr: "une thermique " + L(FUELS[cfg.tFuel].n).toLowerCase() + " à " + lPer100(cfg.tConso), en: "a " + L(FUELS[cfg.tFuel].n).toLowerCase() + " car at " + lPer100(cfg.tConso), es: "un coche de " + L(FUELS[cfg.tFuel].n).toLowerCase() + " a " + lPer100(cfg.tConso) })
                             : L(t.n) + (t.v ? " " + t.v : "") + " (" + L(FUELS[t.f].n).toLowerCase() + ")";
   }
+  var PLACE_PLUG = { home: "ac", acpub: "ac", dcville: "dc", dcauto: "dc", sctesla: "dc", scother: "dc" };   // « Mon prix » : pas de type imposé
+  function placeKind() { return PLACE_PLUG[cfg.place] || null; }
   function defPrice(id) { return PLACES.filter(function (x) { return x.id === id; })[0].price; }
   // Panneau « Prix du kWh » : une ligne par lieu, le bouton rond choisit le lieu, le champ modifie le prix
   function paintKwh() {
@@ -516,7 +521,7 @@
     saveCfg();
     // la batterie de départ ne change qu'entre deux charges
     // changer de voiture (ou de batterie au départ) pendant une charge : la borne s'arrête et on recommence
-    var resets = el.matches(".set-car, .set-bat, .set-conso, .set-maxac, .set-maxdc, .set-start");
+    var resets = el.matches(".kwh-radio, .set-car, .set-bat, .set-conso, .set-maxac, .set-maxdc, .set-start");
     if (resets && state !== "idle") { reset(); say(tr().mNewCar); }
     else if (state === "idle") soc = cfg.start;
     // ne pas réécrire le champ qu'on est en train de taper
