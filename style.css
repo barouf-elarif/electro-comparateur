@@ -95,7 +95,7 @@ html:not([lang="fr"]) [data-lang="fr"], html:not([lang="en"]) [data-lang="en"], 
 .sim[data-plug="dc"] .sim-cable { stroke-width: 8; }
 .sim[data-state="charging"] .sim-cable { stroke: var(--accent); stroke-dasharray: 10 8; animation: sim-flow .6s linear infinite; }
 @keyframes sim-flow { to { stroke-dashoffset: -18; } }
-.sim-body { fill: var(--accent); opacity: .85; }
+.sim-body { fill: #2f6fdb; opacity: .9; }
 .sim-window { fill: var(--card); opacity: .85; }
 .sim-wheel { fill: var(--text); }
 .sim-bat-bg { fill: var(--card); stroke: var(--text); stroke-width: 1.5; }
@@ -113,7 +113,7 @@ html:not([lang="fr"]) [data-lang="fr"], html:not([lang="en"]) [data-lang="en"], 
 .sim-btn:hover:not(:disabled) { background: var(--chip-hover); transform: translateY(-1px); }
 .sim-btn:disabled { opacity: .4; cursor: not-allowed; border-color: var(--border); }
 .sim-go:not(:disabled) { background: var(--accent); color: #fff; }
-.sim-stop:not(:disabled) { border-color: #c0392b; color: #c0392b; }
+.sim-stop:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 .sim-btn[data-restart] > span { display: none; }
 .sim-btn[data-restart]::after { content: attr(data-label); }
 .sim-live { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--bg); }
@@ -243,7 +243,6 @@ html body::after { right: 0; transform: scaleX(-1); }
   .cmp-times strong { grid-column: 2; text-align: left; margin-top: -4px; }
   .cmp-table th, .cmp-table td { padding: 5px 4px; font-size: .8rem; }}
 .sim-car-name { fill: var(--text); font: 700 11px system-ui, sans-serif; }
-.sim[data-brand="tesla"] .sim-body { fill: #c8102e; }
 .sim-left { display: grid; gap: 12px; }
 .set-field output { white-space: nowrap; }
 .cmp-bar-essence { background: #e67e22; }
