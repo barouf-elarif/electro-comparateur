@@ -383,3 +383,12 @@ main.container { margin-top: -24px; padding-top: 0; }
 .cmp-bar-fuel.diesel { background: #c0392b; }
 .v-field[hidden] { display: none; }
 .v-field input[type=number] { display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 1rem; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 7px 8px; min-height: 40px; box-sizing: border-box; }
+
+/* Pied de page : l'auteur, le stage chez VEV, la solution VEV-IQ */
+.foot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 28px; text-align: left; }
+.foot-col h3 { margin: 0 0 6px; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--heading); }
+.foot-col p { margin: 0 0 6px; line-height: 1.5; }
+.foot-col strong { color: var(--text); }
+.foot-col a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.foot-col a:hover { text-decoration: underline; }
+@media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; } }
