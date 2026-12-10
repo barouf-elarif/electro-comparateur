@@ -146,7 +146,7 @@
 
   // Réglages choisis (gardés pour la prochaine visite)
   var cfg = (function () {
-    var d = { v: 3, prices: null, car: "moyenne", bat: 60, conso: 16, ac: 22, dc: 350, start: 20, target: 100, place: "acpub", price: 0.45,
+    var d = { v: 3, prices: null, car: "moyenne", bat: 60, conso: 16, ac: 22, dc: 350, start: 20, target: 80, place: "acpub", price: 0.45,
               dPrice: 1.70, ePrice: 1.80, thermal: "moy_e", thermalPicked: false, tFuel: "essence", tConso: 6.5, home: 0.159, km: 1000, trip: "200", tripKm: 100, city: "nice", live: true, simDone: false };
     try {
       var s = JSON.parse(localStorage.getItem("sim-cfg") || "{}");
