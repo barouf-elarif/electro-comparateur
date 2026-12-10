@@ -183,7 +183,6 @@
           info: function (c, r) { return "Recharge max de la voiture : " + c.ac + " kW en AC, " + c.dc + " kW en DC · Autonomie batterie pleine : environ " + r + " km"; },
           span: function (a, b) { return "(de " + a + " % à " + b + " %)"; },
           trees: function (n) { return "≈ " + n + " arbre" + (n > 1 ? "s" : "") + " pendant un an"; },
-          fill: "un plein ≈ 5 min",
           stops: function (n) { return n === 0 ? "✅ Pas besoin de s’arrêter : une charge suffit." : "🔌 Il faut environ " + n + " arrêt" + (n > 1 ? "s" : "") + " de recharge rapide (10 → 80 %) en route."; },
           tripCo2: function (a, b) { return " 🌱 CO₂ : " + a + " kg en diesel / essence, " + b + " kg en électrique."; },
           noCharge: "aucune charge",
@@ -204,7 +203,6 @@
           info: function (c, r) { return "Car’s max charging: " + c.ac + " kW AC, " + c.dc + " kW DC · Full battery range: about " + r + " km"; },
           span: function (a, b) { return "(from " + a + "% to " + b + "%)"; },
           trees: function (n) { return "≈ " + n + " tree" + (n > 1 ? "s" : "") + " for a year"; },
-          fill: "a full tank ≈ 5 min",
           stops: function (n) { return n === 0 ? "✅ No need to stop: one charge is enough." : "🔌 You need about " + n + " fast-charging stop" + (n > 1 ? "s" : "") + " (10 → 80%) on the way."; },
           tripCo2: function (a, b) { return " 🌱 CO₂: " + a + " kg diesel / petrol, " + b + " kg electric."; },
           noCharge: "no charging",
@@ -225,7 +223,6 @@
           info: function (c, r) { return "Carga máx. del coche: " + c.ac + " kW en AC, " + c.dc + " kW en DC · Autonomía con batería llena: unos " + r + " km"; },
           span: function (a, b) { return "(del " + a + " % al " + b + " %)"; },
           trees: function (n) { return "≈ " + n + " árbol" + (n > 1 ? "es" : "") + " durante un año"; },
-          fill: "un depósito ≈ 5 min",
           stops: function (n) { return n === 0 ? "✅ No hace falta parar: una carga basta." : "🔌 Hacen falta unas " + n + " parada" + (n > 1 ? "s" : "") + " de carga rápida (10 → 80 %) en el camino."; },
           tripCo2: function (a, b) { return " 🌱 CO₂: " + a + " kg diésel / gasolina, " + b + " kg en eléctrico."; },
           noCharge: "ninguna carga",
@@ -613,7 +610,7 @@
     $(".cco2").innerHTML = "<b>" + num(saved / 1000, 1) + " t</b><br>" + t.trees(Math.max(1, Math.round(saved / TREE)));
     var p = plug ? maxPower : DEFAULT_POWER.dc, kind = plug || "dc";
     var real = Math.min(p, kind === "ac" ? c.ac : c.dc);
-    $(".ctime").innerHTML = "<b>" + fmtTime(c.conso / real * 60) + "</b> (" + kw(real) + " kW)<br>" + t.fill;
+    $(".ctime").innerHTML = "<b>" + fmtTime(c.conso / real * 60) + "</b> (" + kw(real) + " kW)";
     $(".crange").innerHTML = "<b>≈ " + Math.round(c.bat / c.conso * 100) + " km</b><br>" + kw(c.bat) + " kWh";
   }
 
