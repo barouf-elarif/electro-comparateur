@@ -42,9 +42,14 @@
       </p>
       <div class="set-grid sim-mini">
           <label class="set-field set-wide">🚗 <span data-lang="fr">Voiture à recharger</span><span data-lang="en">Car to charge</span><span data-lang="es">Coche que cargar</span><select autocomplete="off" class="set-car"></select></label>
+          <label class="set-field set-custom">🔋 <span data-lang="fr">Batterie (kWh)</span><span data-lang="en">Battery (kWh)</span><span data-lang="es">Batería (kWh)</span><input autocomplete="off" type="number" class="set-bat" min="15" max="130" step="1"></label>
+          <label class="set-field set-custom">📉 <span data-lang="fr">Consommation (kWh/100 km)</span><span data-lang="en">Consumption (kWh/100 km)</span><span data-lang="es">Consumo (kWh/100 km)</span><input autocomplete="off" type="number" class="set-conso" min="10" max="35" step="0.5"></label>
+          <label class="set-field set-custom">🔌 <span data-lang="fr">Charge max en AC (kW)</span><span data-lang="en">Max AC charging (kW)</span><span data-lang="es">Carga máx. en AC (kW)</span><input autocomplete="off" type="number" class="set-maxac" min="3" max="22" step="0.1"></label>
+          <label class="set-field set-custom">⚡ <span data-lang="fr">Charge max en DC (kW)</span><span data-lang="en">Max DC charging (kW)</span><span data-lang="es">Carga máx. en DC (kW)</span><input autocomplete="off" type="number" class="set-maxdc" min="20" max="350" step="5"></label>
           <label class="set-field">🔋 <span data-lang="fr">Batterie au départ</span><span data-lang="en">Battery at start</span><span data-lang="es">Batería al inicio</span> <output class="out-start"></output><input autocomplete="off" type="range" class="set-start" min="0" max="90" step="5"></label>
           <label class="set-field">🎯 <span data-lang="fr">Objectif de charge</span><span data-lang="en">Charge target</span><span data-lang="es">Objetivo de carga</span> <output class="out-target"></output><input autocomplete="off" type="range" class="set-target" min="20" max="100" step="5"></label>
       </div>
+      <p class="set-info"></p>
       <div class="kwh-panel">
         <p class="sim-live-title">💶 <span data-lang="fr">Prix du kWh</span><span data-lang="en">Price per kWh</span><span data-lang="es">Precio del kWh</span></p>
         <p class="cmp-hint"><span data-lang="fr">Choisis où tu charges (bouton rond) et modifie les prix si besoin. Ils servent au coût de la charge.</span><span data-lang="en">Pick where you charge (round button) and change the prices if needed. They are used for the cost of the charge.</span><span data-lang="es">Elige dónde cargas (botón redondo) y cambia los precios si hace falta. Se usan para el coste de la carga.</span></p>
@@ -137,7 +142,7 @@
       <div class="verdict">
         <h2 class="v-title">🏆 <span data-lang="fr">Passer à l’électrique, ça vaut le coup ?</span><span data-lang="en">Is switching to electric worth it?</span><span data-lang="es">¿Vale la pena pasarse al eléctrico?</span></h2>
         <div class="v-block v-block-city">
-          <h3 class="v-step">⛽ <span data-lang="fr">Ta ville et ta voiture thermique</span><span data-lang="en">Your city and your fuel car</span><span data-lang="es">Tu ciudad y tu coche de combustión</span></h3>
+          <h3 class="v-step">⛽ <span data-lang="fr">Choisis ta ville et sélectionne le véhicule thermique à comparer</span><span data-lang="en">Choose your city and select the fuel vehicle to compare</span><span data-lang="es">Elige tu ciudad y selecciona el vehículo de combustión con el que comparar</span></h3>
           <div class="v-controls"><label class="v-field">📍 <span data-lang="fr">Ta ville</span><span data-lang="en">Your city</span><span data-lang="es">Tu ciudad</span><select autocomplete="off" class="set-city"></select></label>
             <label class="v-field">🚙 <span data-lang="fr">Voiture thermique à comparer</span><span data-lang="en">Fuel car to compare with</span><span data-lang="es">Coche de combustión con el que comparar</span><select autocomplete="off" class="set-thermal"></select></label>
             <label class="v-field set-tcustom" hidden>⛽ <span data-lang="fr">Carburant</span><span data-lang="en">Fuel</span><span data-lang="es">Combustible</span><select autocomplete="off" class="set-tfuel"></select></label>
@@ -152,17 +157,6 @@
           </div>
         </div>
       </div>
-      <details class="sim-settings" open>
-        <summary>🚗 <span data-lang="fr">Ta voiture et où tu charges</span><span data-lang="en">Your car and where you charge</span><span data-lang="es">Tu coche y dónde cargas</span></summary>
-        <div class="set-grid">
-          <label class="set-field set-wide">🚗 <span data-lang="fr">Voiture</span><span data-lang="en">Car</span><span data-lang="es">Coche</span><select autocomplete="off" class="set-car"></select></label>
-          <label class="set-field set-custom">🔋 <span data-lang="fr">Batterie (kWh)</span><span data-lang="en">Battery (kWh)</span><span data-lang="es">Batería (kWh)</span><input autocomplete="off" type="number" class="set-bat" min="15" max="130" step="1"></label>
-          <label class="set-field set-custom">📉 <span data-lang="fr">Consommation (kWh/100 km)</span><span data-lang="en">Consumption (kWh/100 km)</span><span data-lang="es">Consumo (kWh/100 km)</span><input autocomplete="off" type="number" class="set-conso" min="10" max="35" step="0.5"></label>
-          <label class="set-field set-custom">🔌 <span data-lang="fr">Charge max en AC (kW)</span><span data-lang="en">Max AC charging (kW)</span><span data-lang="es">Carga máx. en AC (kW)</span><input autocomplete="off" type="number" class="set-maxac" min="3" max="22" step="0.1"></label>
-          <label class="set-field set-custom">⚡ <span data-lang="fr">Charge max en DC (kW)</span><span data-lang="en">Max DC charging (kW)</span><span data-lang="es">Carga máx. en DC (kW)</span><input autocomplete="off" type="number" class="set-maxdc" min="20" max="350" step="5"></label>
-        </div>
-        <p class="set-info"></p>
-      </details>
       <div class="v-block v-block-save">
         <h3 class="v-step">💰 <span data-lang="fr">Ce que tu économises avec</span><span data-lang="en">What you save with</span><span data-lang="es">Lo que ahorras con</span> <span class="v-car-name"></span></h3>
         <div class="v-controls"><label class="v-field">🚗 <span data-lang="fr">Tu roules</span><span data-lang="en">You drive</span><span data-lang="es">Conduces</span> <output class="out-km"></output> <span data-lang="fr">par mois</span><span data-lang="en">a month</span><span data-lang="es">al mes</span><input autocomplete="off" type="range" class="set-km2" min="100" max="4000" step="100"></label></div>
