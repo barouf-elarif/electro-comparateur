@@ -45,6 +45,12 @@
           <label class="set-field">🔋 <span data-lang="fr">Batterie au départ</span><span data-lang="en">Battery at start</span><span data-lang="es">Batería al inicio</span> <output class="out-start"></output><input autocomplete="off" type="range" class="set-start" min="0" max="90" step="5"></label>
           <label class="set-field">🎯 <span data-lang="fr">Objectif de charge</span><span data-lang="en">Charge target</span><span data-lang="es">Objetivo de carga</span> <output class="out-target"></output><input autocomplete="off" type="range" class="set-target" min="20" max="100" step="5"></label>
       </div>
+      <div class="kwh-panel">
+        <p class="sim-live-title">💶 <span data-lang="fr">Prix du kWh</span><span data-lang="en">Price per kWh</span><span data-lang="es">Precio del kWh</span></p>
+        <p class="cmp-hint"><span data-lang="fr">Choisis où tu charges (bouton rond) et modifie les prix si besoin. Ils servent au coût de la charge.</span><span data-lang="en">Pick where you charge (round button) and change the prices if needed. They are used for the cost of the charge.</span><span data-lang="es">Elige dónde cargas (botón redondo) y cambia los precios si hace falta. Se usan para el coste de la carga.</span></p>
+        <div class="kwh-list"></div>
+        <button type="button" class="sim-btn kwh-reset">↺ <span data-lang="fr">Remettre les prix par défaut</span><span data-lang="en">Reset default prices</span><span data-lang="es">Restablecer los precios</span></button>
+      </div>
       <div class="sim">
         <div class="sim-left">
         <svg class="sim-scene" viewBox="0 0 360 170" aria-hidden="true">
@@ -105,22 +111,16 @@
         <div class="cmp-panel" data-panel="charge">
           <p class="cmp-km-line"><span data-lang="fr">Autonomie récupérée :</span><span data-lang="en">Range gained:</span><span data-lang="es">Autonomía recuperada:</span> <strong class="cmp-km">0 km</strong> <small class="cmp-plan"></small></p>
           <div class="cmp-rows">
-          <span class="cmp-name">⛽ <span data-lang="fr">Diesel</span><span data-lang="en">Diesel</span><span data-lang="es">Diésel</span></span>
-          <span class="cmp-track"><span class="cmp-bar cmp-bar-diesel"></span></span><strong class="cmp-diesel">0,00 €</strong>
-          <span class="cmp-name">⛽ <span data-lang="fr">Essence</span><span data-lang="en">Petrol</span><span data-lang="es">Gasolina</span></span>
-          <span class="cmp-track"><span class="cmp-bar cmp-bar-essence"></span></span><strong class="cmp-essence">0,00 €</strong>
           <span class="cmp-name">⚡ <span data-lang="fr">Électrique, à la borne</span><span data-lang="en">Electric, at the charger</span><span data-lang="es">Eléctrico, en el cargador</span></span>
           <span class="cmp-track"><span class="cmp-bar cmp-bar-elec"></span></span><strong class="cmp-elec">0,00 €</strong>
           <span class="cmp-name">🏠 <span data-lang="fr">Électrique, à la maison</span><span data-lang="en">Electric, at home</span><span data-lang="es">Eléctrico, en casa</span></span>
           <span class="cmp-track"><span class="cmp-bar cmp-bar-home"></span></span><strong class="cmp-home">0,00 €</strong>
         </div>
           <p class="cmp-totals">
-          <span>💰 <span data-lang="fr">Économie à la borne :</span><span data-lang="en">Savings at the charger:</span><span data-lang="es">Ahorro en el cargador:</span> <strong class="cmp-save">0,00 €</strong></span>
-          <span>🌱 CO₂ : <strong class="cmp-co2">0 kg → 0 kg</strong></span>
+          <span>🌱 CO₂ : <strong class="cmp-co2">0 kg</strong></span>
         </p>
           <div class="cmp-cards">
           <div class="cmp-card"><span class="cmp-card-t">💶 <span data-lang="fr">Coût aux 100 km</span><span data-lang="en">Cost per 100 km</span><span data-lang="es">Coste cada 100 km</span></span><span class="c100"></span></div>
-          <div class="cmp-card"><span class="cmp-card-t">🌳 <span data-lang="fr">CO₂ évité sur 1 an</span><span data-lang="en">CO₂ avoided in 1 year</span><span data-lang="es">CO₂ evitado en 1 año</span></span><span class="cco2"></span></div>
           <div class="cmp-card"><span class="cmp-card-t">⏱️ <span data-lang="fr">Pour récupérer 100 km</span><span data-lang="en">To gain 100 km</span><span data-lang="es">Para recuperar 100 km</span></span><span class="ctime"></span></div>
           <div class="cmp-card"><span class="cmp-card-t">🛣️ <span data-lang="fr">Autonomie batterie pleine</span><span data-lang="en">Full battery range</span><span data-lang="es">Autonomía con batería llena</span></span><span class="crange"></span></div>
         </div>
@@ -137,8 +137,11 @@
       <div class="verdict">
         <h2 class="v-title">🏆 <span data-lang="fr">Passer à l’électrique, ça vaut le coup ?</span><span data-lang="en">Is switching to electric worth it?</span><span data-lang="es">¿Vale la pena pasarse al eléctrico?</span></h2>
         <div class="v-block v-block-city">
-          <h3 class="v-step">⛽ <span data-lang="fr">Le prix du carburant dans ta ville</span><span data-lang="en">Fuel prices in your city</span><span data-lang="es">El precio del combustible en tu ciudad</span></h3>
-          <div class="v-controls"><label class="v-field">📍 <span data-lang="fr">Ta ville</span><span data-lang="en">Your city</span><span data-lang="es">Tu ciudad</span><select autocomplete="off" class="set-city"></select></label></div>
+          <h3 class="v-step">⛽ <span data-lang="fr">Ta ville et ta voiture thermique</span><span data-lang="en">Your city and your fuel car</span><span data-lang="es">Tu ciudad y tu coche de combustión</span></h3>
+          <div class="v-controls"><label class="v-field">📍 <span data-lang="fr">Ta ville</span><span data-lang="en">Your city</span><span data-lang="es">Tu ciudad</span><select autocomplete="off" class="set-city"></select></label>
+            <label class="v-field">🚙 <span data-lang="fr">Voiture thermique à comparer</span><span data-lang="en">Fuel car to compare with</span><span data-lang="es">Coche de combustión con el que comparar</span><select autocomplete="off" class="set-thermal"></select></label>
+            <label class="v-field set-tcustom" hidden>⛽ <span data-lang="fr">Carburant</span><span data-lang="en">Fuel</span><span data-lang="es">Combustible</span><select autocomplete="off" class="set-tfuel"></select></label>
+            <label class="v-field">📉 <span data-lang="fr">Consommation (L/100 km)</span><span data-lang="en">Consumption (L/100 km)</span><span data-lang="es">Consumo (L/100 km)</span><input autocomplete="off" type="number" class="set-tconso" min="2" max="20" step="0.1"></label></div>
           <div class="v-pump" hidden>
             <p class="v-pump-title"><span data-lang="fr">Prix moyen au litre aujourd’hui à</span><span data-lang="en">Average price per litre today in</span><span data-lang="es">Precio medio por litro hoy en</span> <b class="v-pump-where"></b> <small class="v-pump-date"></small></p>
             <div class="v-pump-grid">
@@ -157,8 +160,6 @@
           <label class="set-field set-custom">📉 <span data-lang="fr">Consommation (kWh/100 km)</span><span data-lang="en">Consumption (kWh/100 km)</span><span data-lang="es">Consumo (kWh/100 km)</span><input autocomplete="off" type="number" class="set-conso" min="10" max="35" step="0.5"></label>
           <label class="set-field set-custom">🔌 <span data-lang="fr">Charge max en AC (kW)</span><span data-lang="en">Max AC charging (kW)</span><span data-lang="es">Carga máx. en AC (kW)</span><input autocomplete="off" type="number" class="set-maxac" min="3" max="22" step="0.1"></label>
           <label class="set-field set-custom">⚡ <span data-lang="fr">Charge max en DC (kW)</span><span data-lang="en">Max DC charging (kW)</span><span data-lang="es">Carga máx. en DC (kW)</span><input autocomplete="off" type="number" class="set-maxdc" min="20" max="350" step="5"></label>
-          <label class="set-field set-wide">📍 <span data-lang="fr">Où tu charges ?</span><span data-lang="en">Where do you charge?</span><span data-lang="es">¿Dónde cargas?</span><select autocomplete="off" class="set-place"></select></label>
-          <label class="set-field">💶 <span data-lang="fr">Prix à la borne (€/kWh)</span><span data-lang="en">Charger price (€/kWh)</span><span data-lang="es">Precio en el cargador (€/kWh)</span><input autocomplete="off" type="number" class="set-price" min="0" max="2" step="0.01"></label>
         </div>
         <p class="set-info"></p>
       </details>
@@ -175,7 +176,7 @@
           </div>
           <div class="v-month">
             <span class="v-label"><span data-lang="fr">Ce que tu paies par mois</span><span data-lang="en">What you pay each month</span><span data-lang="es">Lo que pagas al mes</span></span>
-            <span class="v-row">⛽ <span data-lang="fr">Diesel / essence</span><span data-lang="en">Diesel / petrol</span><span data-lang="es">Diésel / gasolina</span> <b class="v-fuel">—</b></span>
+            <span class="v-row">⛽ <span data-lang="fr">Voiture thermique</span><span data-lang="en">Fuel car</span><span data-lang="es">Coche de combustión</span> <b class="v-fuel">—</b></span>
             <span class="v-row">🏠 <span data-lang="fr">Électrique à la maison</span><span data-lang="en">Electric at home</span><span data-lang="es">Eléctrico en casa</span> <b class="v-home v-good">—</b></span>
             <span class="v-row">⚡ <span data-lang="fr">Électrique à la borne</span><span data-lang="en">Electric at the charger</span><span data-lang="es">Eléctrico en el cargador</span> <b class="v-elec">—</b></span>
           </div>
@@ -186,22 +187,18 @@
           </div>
         </div>
         <p class="v-pub-line">💡 <span data-lang="fr">Même sans prise à la maison, en ne chargeant qu’aux bornes publiques au prix choisi plus haut, tu économises encore</span><span data-lang="en">Even without a plug at home, charging only at public chargers at the price chosen above, you still save</span><span data-lang="es">Incluso sin enchufe en casa, cargando solo en cargadores públicos al precio elegido arriba, sigues ahorrando</span> <b class="v-pub">—</b> <span data-lang="fr">par an.</span><span data-lang="en">a year.</span><span data-lang="es">al año.</span></p>
-        <p class="v-note"><span data-lang="fr">Comparé au carburant le moins cher des deux, pour ne pas exagérer. Change ta voiture et tes réglages juste au-dessus : tout se recalcule.</span><span data-lang="en">Compared with the cheaper of the two fuels, so as not to exaggerate. Change your car and settings just above: everything is recalculated.</span><span data-lang="es">Comparado con el combustible más barato de los dos, para no exagerar. Cambia tu coche y tus ajustes justo arriba: todo se vuelve a calcular.</span></p>
+        <p class="v-note"><span data-lang="fr">Comparé à la voiture thermique choisie plus haut. Change de voiture ou de ville : tout se recalcule.</span><span data-lang="en">Compared with the fuel car chosen above. Change the car or the city: everything is recalculated.</span><span data-lang="es">Comparado con el combustible más barato de los dos, para no exagerar. Cambia tu coche y tus ajustes justo arriba: todo se vuelve a calcular.</span></p>
       </div>
       <div class="sim-compare" data-group="cmp">
         <div class="cmp-head">
           <p class="sim-live-title">📊 <span data-lang="fr">Sur la durée : électrique ou thermique ?</span><span data-lang="en">Over time: electric or fuel?</span><span data-lang="es">A largo plazo: ¿eléctrico o combustión?</span></p>
-          <div class="cmp-tabs" role="tablist"><button type="button" role="tab" data-tab="month" aria-selected="true">📅 <span data-lang="fr">Mois et années</span><span data-lang="en">Months and years</span><span data-lang="es">Meses y años</span></button><button type="button" role="tab" data-tab="trip" aria-selected="false">🗺️ <span data-lang="fr">Trajet</span><span data-lang="en">Trip</span><span data-lang="es">Viaje</span></button></div>
+          <div class="cmp-tabs" role="tablist"><button type="button" role="tab" data-tab="month" aria-selected="true">📅 <span data-lang="fr">Mois et années</span><span data-lang="en">Months and years</span><span data-lang="es">Meses y años</span></button><button type="button" role="tab" data-tab="trip" aria-selected="false">🗺️ <span data-lang="fr">Trajet</span><span data-lang="en">Trip</span><span data-lang="es">Viaje</span></button><button type="button" role="tab" data-tab="charge" aria-selected="false">🔋 <span data-lang="fr">Cette charge</span><span data-lang="en">This charge</span><span data-lang="es">Esta carga</span></button></div>
         </div>
         <details class="cmp-opts">
-          <summary>⚙️ <span data-lang="fr">Prix et consommation (carburant, électricité à la maison)</span><span data-lang="en">Prices and consumption (fuel, home electricity)</span><span data-lang="es">Precios y consumo (combustible, electricidad en casa)</span></summary>
+          <summary>⚙️ <span data-lang="fr">Prix du carburant au litre (modifiables)</span><span data-lang="en">Fuel price per litre (editable)</span><span data-lang="es">Precio del combustible por litro (editable)</span></summary>
           <div class="set-grid cmp-settings">
-          <label class="set-field set-wide">📍 <span data-lang="fr">Ville (prix réels à la pompe)</span><span data-lang="en">City (real pump prices)</span><span data-lang="es">Ciudad (precios reales)</span><select autocomplete="off" class="set-city"></select></label>
           <label class="set-field">⛽ <span data-lang="fr">Diesel : prix (€/L)</span><span data-lang="en">Diesel: price (€/L)</span><span data-lang="es">Diésel: precio (€/L)</span><input autocomplete="off" type="number" class="set-dprice" min="0.5" max="4" step="0.01"></label>
-          <label class="set-field">⛽ <span data-lang="fr">Diesel : conso (L/100 km)</span><span data-lang="en">Diesel: consumption (L/100 km)</span><span data-lang="es">Diésel: consumo (L/100 km)</span><input autocomplete="off" type="number" class="set-dconso" min="2" max="20" step="0.1"></label>
           <label class="set-field">⛽ <span data-lang="fr">Essence (SP95-E10) : prix (€/L)</span><span data-lang="en">Petrol (E10): price (€/L)</span><span data-lang="es">Gasolina (E10): precio (€/L)</span><input autocomplete="off" type="number" class="set-eprice" min="0.5" max="4" step="0.01"></label>
-          <label class="set-field">⛽ <span data-lang="fr">Essence : conso (L/100 km)</span><span data-lang="en">Petrol: consumption (L/100 km)</span><span data-lang="es">Gasolina: consumo (L/100 km)</span><input autocomplete="off" type="number" class="set-econso" min="2" max="20" step="0.1"></label>
-          <label class="set-field">🏠 <span data-lang="fr">Électricité à la maison (€/kWh)</span><span data-lang="en">Home electricity (€/kWh)</span><span data-lang="es">Electricidad en casa (€/kWh)</span><input autocomplete="off" type="number" class="set-home" min="0" max="1" step="0.01"></label>
         </div>
           <p class="fuel-live" role="status" aria-live="polite"></p>
         </details>
@@ -210,21 +207,37 @@
               <input autocomplete="off" type="range" class="set-km" min="100" max="4000" step="100" value="1000"></label>
           </p>
           <div class="cmp-month-grid">
-            <div><span>⛽ <span data-lang="fr">Diesel</span><span data-lang="en">Diesel</span><span data-lang="es">Diésel</span></span><strong class="m-diesel">—</strong></div><div><span>⛽ <span data-lang="fr">Essence</span><span data-lang="en">Petrol</span><span data-lang="es">Gasolina</span></span><strong class="m-essence">—</strong></div>
+            <div><span>⛽ <span data-lang="fr">Voiture thermique</span><span data-lang="en">Fuel car</span><span data-lang="es">Coche de combustión</span></span><strong class="m-fuel">—</strong></div>
             <div><span>⚡ <span data-lang="fr">À la borne</span><span data-lang="en">At the charger</span><span data-lang="es">En el cargador</span></span><strong class="m-elec">—</strong></div>
             <div><span>🏠 <span data-lang="fr">À la maison</span><span data-lang="en">At home</span><span data-lang="es">En casa</span></span><strong class="m-home">—</strong></div>
           </div>
           <table class="cmp-table">
             <thead><tr><th></th><th><span data-lang="fr">par mois</span><span data-lang="en">per month</span><span data-lang="es">al mes</span></th><th><span data-lang="fr">par an</span><span data-lang="en">per year</span><span data-lang="es">al año</span></th><th><span data-lang="fr">en 5 ans</span><span data-lang="en">in 5 years</span><span data-lang="es">en 5 años</span></th></tr></thead>
             <tbody>
-              <tr><th>💰 <span data-lang="fr">À la borne</span><span data-lang="en">At the charger</span><span data-lang="es">En el cargador</span> <small><span data-lang="fr">vs diesel</span><span data-lang="en">vs diesel</span><span data-lang="es">vs diésel</span></small></th><td class="s-b1"></td><td class="s-b12"></td><td class="s-b60"></td></tr>
-              <tr><th>💰 <span data-lang="fr">À la borne</span><span data-lang="en">At the charger</span><span data-lang="es">En el cargador</span> <small><span data-lang="fr">vs essence</span><span data-lang="en">vs petrol</span><span data-lang="es">vs gasolina</span></small></th><td class="s-be1"></td><td class="s-be12"></td><td class="s-be60"></td></tr>
-              <tr><th>🏠 <span data-lang="fr">À la maison</span><span data-lang="en">At home</span><span data-lang="es">En casa</span> <small><span data-lang="fr">vs diesel</span><span data-lang="en">vs diesel</span><span data-lang="es">vs diésel</span></small></th><td class="s-h1"></td><td class="s-h12"></td><td class="s-h60"></td></tr>
-              <tr><th>🏠 <span data-lang="fr">À la maison</span><span data-lang="en">At home</span><span data-lang="es">En casa</span> <small><span data-lang="fr">vs essence</span><span data-lang="en">vs petrol</span><span data-lang="es">vs gasolina</span></small></th><td class="s-he1"></td><td class="s-he12"></td><td class="s-he60"></td></tr>
-              <tr><th>🌱 <span data-lang="fr">CO₂ évité</span><span data-lang="en">CO₂ avoided</span><span data-lang="es">CO₂ evitado</span> <small><span data-lang="fr">vs diesel</span><span data-lang="en">vs diesel</span><span data-lang="es">vs diésel</span></small></th><td class="s-c1"></td><td class="s-c12"></td><td class="s-c60"></td></tr>
-              <tr><th>🌱 <span data-lang="fr">CO₂ évité</span><span data-lang="en">CO₂ avoided</span><span data-lang="es">CO₂ evitado</span> <small><span data-lang="fr">vs essence</span><span data-lang="en">vs petrol</span><span data-lang="es">vs gasolina</span></small></th><td class="s-ce1"></td><td class="s-ce12"></td><td class="s-ce60"></td></tr>
+              <tr><th>💰 <span data-lang="fr">À la borne</span><span data-lang="en">At the charger</span><span data-lang="es">En el cargador</span></th><td class="s-b1"></td><td class="s-b12"></td><td class="s-b60"></td></tr>
+              <tr><th>🏠 <span data-lang="fr">À la maison</span><span data-lang="en">At home</span><span data-lang="es">En casa</span></th><td class="s-h1"></td><td class="s-h12"></td><td class="s-h60"></td></tr>
+              <tr><th>🌱 <span data-lang="fr">CO₂ évité</span><span data-lang="en">CO₂ avoided</span><span data-lang="es">CO₂ evitado</span></th><td class="s-c1"></td><td class="s-c12"></td><td class="s-c60"></td></tr>
             </tbody>
           </table>
+        </div>
+        <div class="cmp-block cmp-panel" data-panel="charge">
+          <p class="cmp-km-line"><span data-lang="fr">Charge du simulateur, autonomie récupérée :</span><span data-lang="en">Simulator charge, range gained:</span><span data-lang="es">Carga del simulador, autonomía recuperada:</span> <strong class="b-km">0 km</strong> <small class="b-plan"></small></p>
+          <div class="cmp-rows">
+          <span class="cmp-name">⛽ <span class="cmp-fuel-name"></span></span>
+          <span class="cmp-track"><span class="cmp-bar cmp-bar-fuel"></span></span><strong class="cmp-fuel">0,00 €</strong>
+          <span class="cmp-name">⚡ <span data-lang="fr">Électrique, à la borne</span><span data-lang="en">Electric, at the charger</span><span data-lang="es">Eléctrico, en el cargador</span></span>
+          <span class="cmp-track"><span class="cmp-bar cmp-bar-elec b-bar-elec"></span></span><strong class="b-elec">0,00 €</strong>
+          <span class="cmp-name">🏠 <span data-lang="fr">Électrique, à la maison</span><span data-lang="en">Electric, at home</span><span data-lang="es">Eléctrico, en casa</span></span>
+          <span class="cmp-track"><span class="cmp-bar cmp-bar-home b-bar-home"></span></span><strong class="b-home">0,00 €</strong>
+        </div>
+          <p class="cmp-totals">
+          <span>💰 <span data-lang="fr">Économie à la borne :</span><span data-lang="en">Savings at the charger:</span><span data-lang="es">Ahorro en el cargador:</span> <strong class="cmp-save">0,00 €</strong></span>
+          <span>🌱 CO₂ : <strong class="b-co2">0 kg → 0 kg</strong></span>
+        </p>
+          <div class="cmp-cards">
+          <div class="cmp-card"><span class="cmp-card-t">💶 <span data-lang="fr">Coût aux 100 km</span><span data-lang="en">Cost per 100 km</span><span data-lang="es">Coste cada 100 km</span></span><span class="bc100"></span></div>
+          <div class="cmp-card"><span class="cmp-card-t">🌳 <span data-lang="fr">CO₂ évité sur 1 an</span><span data-lang="en">CO₂ avoided in 1 year</span><span data-lang="es">CO₂ evitado en 1 año</span></span><span class="cco2"></span></div>
+        </div>
         </div>
         <div class="cmp-block cmp-panel" data-panel="trip">
           <p class="sim-live-title"><label class="sim-speed"><span data-lang="fr">Trajet</span><span data-lang="en">Trip</span><span data-lang="es">Viaje</span><select autocomplete="off" class="set-trip">
@@ -237,7 +250,7 @@
             <label class="sim-speed set-trip-custom" hidden><input autocomplete="off" type="number" class="set-tripkm" min="1" max="5000" step="1" value="100"> km</label>
           </p>
           <div class="cmp-month-grid">
-            <div><span>⛽ <span data-lang="fr">Diesel</span><span data-lang="en">Diesel</span><span data-lang="es">Diésel</span></span><strong class="t-diesel">—</strong></div><div><span>⛽ <span data-lang="fr">Essence</span><span data-lang="en">Petrol</span><span data-lang="es">Gasolina</span></span><strong class="t-essence">—</strong></div>
+            <div><span>⛽ <span data-lang="fr">Voiture thermique</span><span data-lang="en">Fuel car</span><span data-lang="es">Coche de combustión</span></span><strong class="t-fuel">—</strong></div>
             <div><span>⚡ <span data-lang="fr">À la borne</span><span data-lang="en">At the charger</span><span data-lang="es">En el cargador</span></span><strong class="t-elec">—</strong></div>
             <div><span>🏠 <span data-lang="fr">À la maison</span><span data-lang="en">At home</span><span data-lang="es">En casa</span></span><strong class="t-home">—</strong></div>
           </div>

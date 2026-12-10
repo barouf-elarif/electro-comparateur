@@ -365,3 +365,22 @@ main.container { margin-top: -24px; padding-top: 0; }
 .v-twin { margin: 4px 0 0; font-size: .95rem; }
 .v-twin-name { color: var(--heading); }
 .v-twin-detail { color: var(--muted); font-size: .88rem; }
+
+/* Panneau « Prix du kWh » du simulateur */
+.kwh-panel { margin: 14px 0; }
+.kwh-list { display: grid; gap: 6px; margin: 8px 0; }
+.kwh-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--line, #8884); border-radius: 10px; cursor: pointer; }
+.kwh-row.kwh-on { border-color: currentColor; font-weight: 600; }
+.kwh-name { flex: 1; }
+.kwh-val { white-space: nowrap; }
+.kwh-in { width: 5.5em; }
+.kwh-in.kwh-edited { font-weight: 700; }
+
+/* Coût de la charge et comparateur : cachés tant qu'aucune charge n'a été simulée */
+#comparateur[hidden], #simulateur .sim-compare[hidden] { display: none; }
+
+/* Comparateur : une seule voiture thermique, avec son carburant */
+.cmp-bar-fuel { background: #e67e22; }
+.cmp-bar-fuel.diesel { background: #c0392b; }
+.v-field[hidden] { display: none; }
+.v-field input[type=number] { display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 1rem; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 7px 8px; min-height: 40px; box-sizing: border-box; }
