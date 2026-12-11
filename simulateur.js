@@ -715,17 +715,21 @@
     renderPrices();
   }
 
-  // ---------- Prix de la charge selon le lieu (même présentation que les temps) ----------
+  // ---------- Prix de la charge selon l'énergie (kWh), au prix du lieu choisi ----------
   function renderPrices() {
     var from = cfg.start, to = cfg.target, c = car();
-    var kwh = to > from ? c.bat * (to - from) / 100 : 0;
+    var cur = to > from ? c.bat * (to - from) / 100 : 0;
     $(".cmp-span-p").textContent = tr().span(from, to);
-    var rows = PLACES.map(function (p) { return { p: p, cost: kwh * cfg.prices[p.id] }; });
-    var max = Math.max.apply(null, rows.map(function (r) { return r.cost; })) || 1;
+    var amounts = [5, 10, 20, 30, 40, 50, 60, 80, 100].filter(function (e) { return e <= c.bat; });
+    var rows = amounts.map(function (e) { return { e: e, cur: false }; });
+    if (cur) { rows.push({ e: cur, cur: true }); rows.sort(function (a, b) { return a.e - b.e; }); }
+    var price = cfg.price, max = Math.max.apply(null, rows.map(function (r) { return r.e * price; })) || 1;
     $(".cmp-prices").innerHTML = rows.map(function (r) {
-      return '<span class="cmp-name">' + L(r.p.n) + "</span>" +
-             '<span class="cmp-track"><span class="cmp-bar ' + (r.p.id === "home" ? "cmp-bar-home" : "cmp-bar-elec") + '" style="width:' + (r.cost / max * 100) + '%"></span></span>' +
-             "<strong>" + (kwh ? euro(r.cost) : tr().noCharge) + "</strong>";
+      var cost = r.e * price;
+      return '<span class="cmp-name">' + (r.cur ? "🔋 " : "") + num(r.e, r.cur ? 1 : 0) + " kWh" +
+             ' <small class="lim">≈ ' + Math.round(r.e / c.conso * 100) + " km</small></span>" +
+             '<span class="cmp-track"><span class="cmp-bar cmp-bar-elec" style="width:' + (cost / max * 100) + '%"></span></span>' +
+             "<strong>" + euro(cost) + "</strong>";
     }).join("");
   }
 
