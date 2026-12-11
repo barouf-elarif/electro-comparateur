@@ -739,8 +739,19 @@
     }).join("");
   }
 
+  // ---------- Lien ABRP pour les trajets Nice → ville (lien non officiel : paramètre « destinations ») ----------
+  var TRIP_TO = { "200": "marseille", "470": "lyon", "930": "paris" };
+  function renderAbrp() {
+    var to = TRIP_TO[cfg.trip], box = $(".abrp-box");
+    box.hidden = !to;
+    if (!to) return;
+    var pts = [city("nice"), city(to)].map(function (c) { return { address: c[1], lat: c[3], lon: c[2] }; });
+    $(".abrp-link").href = "https://abetterrouteplanner.com/?destinations=" + encodeURIComponent(JSON.stringify(pts));
+  }
+
   // ---------- Trajets ----------
   function renderTrip() {
+    renderAbrp();
     var c = car(), t = tr(), km = cfg.trip === "custom" ? cfg.tripKm : +cfg.trip;
     var x = compare(km / 100 * c.conso);
     $(".t-fuel").textContent = euro(x.fuel);
