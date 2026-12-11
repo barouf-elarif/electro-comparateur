@@ -227,7 +227,7 @@ html body::after { right: 0; transform: scaleX(-1); }
 .cmp-opts[open] > summary::after { content: " ▴"; }
 .cmp-opts .cmp-settings { border-bottom: 0; padding-bottom: 6px; }
 .cmp-panel { animation: cmp-in .25s ease-out; }
-.cmp-panel[hidden] { display: none; }
+.cmp-panel[hidden], .sim-not-home[hidden], .cmp-tabs [hidden] { display: none; }
 @keyframes cmp-in { from { opacity: 0; transform: translateY(4px); } }
 .cmp-month.cmp-panel, .cmp-block.cmp-panel { margin-top: 0; padding-top: 0; border-top: 0; }
 .cmp-month.cmp-panel > .sim-live-title, .cmp-block.cmp-panel > .sim-live-title { justify-content: flex-start; }

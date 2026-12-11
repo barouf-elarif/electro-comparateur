@@ -311,6 +311,11 @@
     var x = compare(planned ? c0.bat * (cfg.target - cfg.start) / 100 : energy);
     var plan = planned ? L({ fr: "prévu ", en: "planned ", es: "previsto " }) + t.span(cfg.start, cfg.target) : "";
     // en haut (simulateur) : uniquement l'électrique
+    // à la maison, le prix « maison » est le prix de la charge : on retire la comparaison et l'onglet « Temps de charge »
+    var atHome = cfg.place === "home", sc = $("#simulateur .sim-compare");
+    $$("#simulateur .sim-not-home").forEach(function (el) { el.hidden = atHome; });
+    sc.querySelector('.cmp-tabs [data-tab="time"]').hidden = atHome;
+    if (atHome && !sc.querySelector('.cmp-panel[data-panel="time"]').hidden) showTab(sc, "charge");
     $(".cmp-km").textContent = Math.round(x.km) + " km";
     $(".cmp-plan").textContent = plan;
     $(".cmp-elec").textContent = euro(x.elec);
@@ -604,7 +609,7 @@
   // ---------- Coût aux 100 km, CO₂, temps, autonomie ----------
   function renderCards() {
     var c = car(), t = tr(), x = compare(c.conso);   // 100 km = « conso » kWh
-    $(".c100").innerHTML = "⚡ " + euro(x.elec) + "<br>🏠 " + euro(x.home);   // en haut : électrique seulement
+    $(".c100").innerHTML = "⚡ " + euro(x.elec) + (cfg.place === "home" ? "" : "<br>🏠 " + euro(x.home));   // à la maison : même prix, une seule ligne
     $(".bc100").innerHTML = "⛽ " + euro(x.fuel) + "<br>⚡ " + euro(x.elec) + "<br>🏠 " + euro(x.home);
     var year = compare(cfg.km * 12 / 100 * c.conso), saved = year.co2Fuel - year.co2Elec;
     $(".cco2").innerHTML = "<b>" + num(saved / 1000, 1) + " t</b><br>" + t.trees(Math.max(1, Math.round(saved / TREE)));
