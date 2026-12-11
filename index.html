@@ -33,7 +33,7 @@
 
   <main class="container">
     <div id="app">
-    <section id="simulateur" class="card">
+    <section id="simulateur" class="card sim-collapsed">
       <button type="button" class="reset-all reset-top">↺ <span data-lang="fr">Réinitialiser</span><span data-lang="en">Reset</span><span data-lang="es">Restablecer</span></button>
       <h2><span data-lang="fr">Simulateur de recharge</span><span data-lang="en">Charging simulator</span><span data-lang="es">Simulador de recarga</span></h2>
       <p class="sim-intro">
@@ -50,6 +50,7 @@
           <label class="set-field">🔋 <span data-lang="fr">Batterie au départ</span><span data-lang="en">Battery at start</span><span data-lang="es">Batería al inicio</span> <output class="out-start"></output><input autocomplete="off" type="range" class="set-start" min="0" max="90" step="5"></label>
           <label class="set-field">🎯 <span data-lang="fr">Objectif de charge</span><span data-lang="en">Charge target</span><span data-lang="es">Objetivo de carga</span> <output class="out-target"></output><input autocomplete="off" type="range" class="set-target" min="20" max="100" step="5"></label>
       </div>
+      <button type="button" class="sim-more" aria-expanded="false">⚙️ <span data-lang="fr">Réglages et prix du kWh</span><span data-lang="en">Settings and kWh prices</span><span data-lang="es">Ajustes y precios del kWh</span></button>
       <p class="set-info"></p>
       <div class="kwh-panel">
         <p class="sim-live-title">💶 <span data-lang="fr">Prix du kWh</span><span data-lang="en">Price per kWh</span><span data-lang="es">Precio del kWh</span></p>

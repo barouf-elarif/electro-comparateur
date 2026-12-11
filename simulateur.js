@@ -776,6 +776,10 @@
   $$(".sim-mini select, .sim-mini input, .sim-compare select, .sim-compare input, .sim-speed-sel").forEach(function (el) { el.disabled = false; });
   applyTwin();
   fillCars(); paintSettings();
+  $(".sim-more").addEventListener("click", function (e) {
+    var open = $("#simulateur").classList.toggle("sim-collapsed") === false;
+    e.currentTarget.setAttribute("aria-expanded", open ? "true" : "false");
+  });
   reset(); render(); renderMonth(); renderTimes(); renderTrip();
   if (cfg.live) fetchFuel();
   else renderVerdict();
