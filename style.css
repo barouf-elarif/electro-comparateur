@@ -200,8 +200,8 @@ html body::after { right: 0; transform: scaleX(-1); }
 .cmp-block { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
 .cmp-block .sim-live-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .cmp-span { font-weight: 500; color: var(--muted); }
-.cmp-times { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 12px; align-items: center; }
-.cmp-times strong { font-variant-numeric: tabular-nums; text-align: right; min-width: 5em; }
+.cmp-times, .cmp-prices { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 12px; align-items: center; }
+.cmp-times strong, .cmp-prices strong { font-variant-numeric: tabular-nums; text-align: right; min-width: 5em; }
 .cmp-times .lim { color: #c0392b; font-weight: 700; }
 .cmp-hint, .cmp-trip-info { margin: 8px 0 0; font-size: .82rem; color: var(--muted); }
 .cmp-trip-info { color: var(--text); font-weight: 600; }
@@ -239,8 +239,8 @@ html body::after { right: 0; transform: scaleX(-1); }
 @media (max-width: 560px) {  .cmp-tabs { width: 100%; }
   .cmp-tabs button { flex: 1 1 45%; padding: 7px 6px; font-size: .8rem; }
   .cmp-month-grid { grid-template-columns: 1fr; }
-  .cmp-times { grid-template-columns: auto 1fr; }
-  .cmp-times strong { grid-column: 2; text-align: left; margin-top: -4px; }
+  .cmp-times, .cmp-prices { grid-template-columns: auto 1fr; }
+  .cmp-times strong, .cmp-prices strong { grid-column: 2; text-align: left; margin-top: -4px; }
   .cmp-table th, .cmp-table td { padding: 5px 4px; font-size: .8rem; }}
 .sim-car-name { fill: var(--text); font: 700 11px system-ui, sans-serif; }
 .sim-left { display: grid; gap: 12px; }

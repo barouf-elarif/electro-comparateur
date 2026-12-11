@@ -311,11 +311,9 @@
     var x = compare(planned ? c0.bat * (cfg.target - cfg.start) / 100 : energy);
     var plan = planned ? L({ fr: "prévu ", en: "planned ", es: "previsto " }) + t.span(cfg.start, cfg.target) : "";
     // en haut (simulateur) : uniquement l'électrique
-    // à la maison, le prix « maison » est le prix de la charge : on retire la comparaison et l'onglet « Temps de charge »
+    // à la maison, le prix « maison » est le prix de la charge : on retire la ligne « maison »
     var atHome = cfg.place === "home", sc = $("#simulateur .sim-compare");
     $$("#simulateur .sim-not-home").forEach(function (el) { el.hidden = atHome; });
-    sc.querySelector('.cmp-tabs [data-tab="time"]').hidden = atHome;
-    if (atHome && !sc.querySelector('.cmp-panel[data-panel="time"]').hidden) showTab(sc, "charge");
     $(".cmp-km").textContent = Math.round(x.km) + " km";
     $(".cmp-plan").textContent = plan;
     $(".cmp-elec").textContent = euro(x.elec);
@@ -713,6 +711,21 @@
              (limited ? ' <small class="lim">→ ' + kw(r.real) + " kW</small>" : "") + "</span>" +
              '<span class="cmp-track"><span class="cmp-bar ' + (r.kind === "ac" ? "cmp-bar-home" : "cmp-bar-elec") + '" style="width:' + (r.t / max * 100) + '%"></span></span>' +
              "<strong>" + (r.t ? fmtTime(r.t) : tr().noCharge) + "</strong>";
+    }).join("");
+    renderPrices();
+  }
+
+  // ---------- Prix de la charge selon le lieu (même présentation que les temps) ----------
+  function renderPrices() {
+    var from = cfg.start, to = cfg.target, c = car();
+    var kwh = to > from ? c.bat * (to - from) / 100 : 0;
+    $(".cmp-span-p").textContent = tr().span(from, to);
+    var rows = PLACES.map(function (p) { return { p: p, cost: kwh * cfg.prices[p.id] }; });
+    var max = Math.max.apply(null, rows.map(function (r) { return r.cost; })) || 1;
+    $(".cmp-prices").innerHTML = rows.map(function (r) {
+      return '<span class="cmp-name">' + L(r.p.n) + "</span>" +
+             '<span class="cmp-track"><span class="cmp-bar ' + (r.p.id === "home" ? "cmp-bar-home" : "cmp-bar-elec") + '" style="width:' + (r.cost / max * 100) + '%"></span></span>' +
+             "<strong>" + (kwh ? euro(r.cost) : tr().noCharge) + "</strong>";
     }).join("");
   }
 
