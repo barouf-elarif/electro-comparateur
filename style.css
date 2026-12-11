@@ -410,3 +410,9 @@ main.container { margin-top: -24px; padding-top: 0; }
 .sim-more::after { content: " ▾"; }
 .sim-more[aria-expanded="true"]::after { content: " ▴"; }
 .sim-more:hover { border-color: currentColor; }
+
+/* simulateur fermé : titre, présentation et un seul bouton */
+.sim-closed > :not(h2):not(.sim-intro):not(.sim-open):not(.reset-top) { display: none; }
+.sim-open { display: none; margin: 0; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.sim-closed .sim-open { display: inline-block; }
+.sim-closed .reset-top { display: none; }

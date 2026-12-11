@@ -33,7 +33,7 @@
 
   <main class="container">
     <div id="app">
-    <section id="simulateur" class="card sim-collapsed">
+    <section id="simulateur" class="card sim-collapsed sim-closed">
       <button type="button" class="reset-all reset-top">↺ <span data-lang="fr">Réinitialiser</span><span data-lang="en">Reset</span><span data-lang="es">Restablecer</span></button>
       <h2><span data-lang="fr">Simulateur de recharge</span><span data-lang="en">Charging simulator</span><span data-lang="es">Simulador de recarga</span></h2>
       <p class="sim-intro">
@@ -41,6 +41,7 @@
         <span data-lang="en">Charge an electric car like during my tests at VEV: swipe the badge, plug in the cable, start charging and follow it live.</span>
         <span data-lang="es">Carga un coche eléctrico como en mis pruebas en VEV: pasa la tarjeta, conecta el cable, inicia la carga y síguela en directo.</span>
       </p>
+      <button type="button" class="sim-open" aria-expanded="false">▶ <span data-lang="fr">Ouvrir le simulateur</span><span data-lang="en">Open the simulator</span><span data-lang="es">Abrir el simulador</span></button>
       <div class="set-grid sim-mini">
           <label class="set-field set-wide">🚗 <span data-lang="fr">Voiture à recharger</span><span data-lang="en">Car to charge</span><span data-lang="es">Coche que cargar</span><select autocomplete="off" class="set-car"></select></label>
           <label class="set-field set-custom">🔋 <span data-lang="fr">Batterie (kWh)</span><span data-lang="en">Battery (kWh)</span><span data-lang="es">Batería (kWh)</span><input autocomplete="off" type="number" class="set-bat" min="15" max="130" step="1"></label>
