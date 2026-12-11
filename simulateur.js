@@ -740,13 +740,19 @@
   }
 
   // ---------- Lien ABRP pour les trajets Nice → ville (lien non officiel : paramètre « destinations ») ----------
+  // Codes ABRP des voitures (non vérifiés : à contrôler dans ABRP). Sans code (voiture moyenne ou perso), pas de car_model.
+  var ABRP_CAR = {
+    model3: "tesla:m3:24:60lfp", model3lr: "tesla:m3:20:bt37_21:heatpump", modely: "tesla:my:26:60:rwd", models: "tesla:ms:21:bts1",
+    zoe: "renault:zoe:20:52:r135", megane: "renault:megane:22:60", e208: "peugeot:e208:20:50", id3: "volkswagen:id3:23:58",
+    mg4: "mg:mg4:22:64", ioniq5: "hyundai:ioniq5:23:77:lr:rwd", ev6: "kia:ev6:22:77", "500e": "fiat:500e:20:42:none", spring: "dacia:spring:22:27"
+  };
   var TRIP_TO = { "200": "marseille", "470": "lyon", "930": "paris" };
   function renderAbrp() {
     var to = TRIP_TO[cfg.trip], box = $(".abrp-box");
     box.hidden = !to;
     if (!to) return;
     var pts = [city("nice"), city(to)].map(function (c) { return { address: c[1], lat: c[3], lon: c[2] }; });
-    $(".abrp-link").href = "https://abetterrouteplanner.com/?destinations=" + encodeURIComponent(JSON.stringify(pts));
+    $(".abrp-link").href = "https://abetterrouteplanner.com/?" + (ABRP_CAR[cfg.car] ? "car_model=" + encodeURIComponent(ABRP_CAR[cfg.car]) + "&" : "") + "destinations=" + encodeURIComponent(JSON.stringify(pts));
   }
 
   // ---------- Trajets ----------
