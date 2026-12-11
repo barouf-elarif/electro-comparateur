@@ -715,21 +715,27 @@
     renderPrices();
   }
 
-  // ---------- Prix de la charge selon l'énergie (kWh), au prix du lieu choisi ----------
+  // ---------- Prix de la charge selon la puissance de la borne (mêmes lignes que les temps) ----------
+  // AC : prix du lieu choisi s'il est en AC, sinon la borne publique AC ; DC : idem avec la charge rapide en ville
   function renderPrices() {
     var from = cfg.start, to = cfg.target, c = car();
-    var cur = to > from ? c.bat * (to - from) / 100 : 0;
+    var kwh = to > from ? c.bat * (to - from) / 100 : 0;
     $(".cmp-span-p").textContent = tr().span(from, to);
-    var amounts = [5, 10, 20, 30, 40, 50, 60, 80, 100].filter(function (e) { return e <= c.bat; });
-    var rows = amounts.map(function (e) { return { e: e, cur: false }; });
-    if (cur) { rows.push({ e: cur, cur: true }); rows.sort(function (a, b) { return a.e - b.e; }); }
-    var price = cfg.price, max = Math.max.apply(null, rows.map(function (r) { return r.e * price; })) || 1;
+    var kindSel = placeKind();
+    function priceFor(kind) {
+      if (!kindSel || kindSel === kind) return cfg.price;
+      return cfg.prices[kind === "ac" ? "acpub" : "dcville"];
+    }
+    var rows = [["ac", 3.7], ["ac", 7.4], ["ac", 11], ["ac", 22], ["dc", 50], ["dc", 150], ["dc", 350]].map(function (r) {
+      return { kind: r[0], p: r[1], real: Math.min(r[1], r[0] === "ac" ? c.ac : c.dc), cost: kwh * priceFor(r[0]) };
+    });
+    var max = Math.max.apply(null, rows.map(function (r) { return r.cost; })) || 1;
     $(".cmp-prices").innerHTML = rows.map(function (r) {
-      var cost = r.e * price;
-      return '<span class="cmp-name">' + (r.cur ? "🔋 " : "") + num(r.e, r.cur ? 1 : 0) + " kWh" +
-             ' <small class="lim">≈ ' + Math.round(r.e / c.conso * 100) + " km</small></span>" +
-             '<span class="cmp-track"><span class="cmp-bar cmp-bar-elec" style="width:' + (cost / max * 100) + '%"></span></span>' +
-             "<strong>" + euro(cost) + "</strong>";
+      var limited = r.real < r.p;
+      return '<span class="cmp-name">' + (r.kind === "ac" ? "🔌 " : "⚡ ") + kw(r.p) + " kW" +
+             (limited ? ' <small class="lim">→ ' + kw(r.real) + " kW</small>" : "") + "</span>" +
+             '<span class="cmp-track"><span class="cmp-bar ' + (r.kind === "ac" ? "cmp-bar-home" : "cmp-bar-elec") + '" style="width:' + (r.cost / max * 100) + '%"></span></span>' +
+             "<strong>" + (kwh ? euro(r.cost) : tr().noCharge) + "</strong>";
     }).join("");
   }
 
