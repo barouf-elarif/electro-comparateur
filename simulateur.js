@@ -299,7 +299,7 @@
     sim.dataset.state = state; sim.dataset.plug = plug || "";
     // le coût de la charge et le comparateur n'apparaissent qu'une fois une charge simulée
     $("#simulateur .sim-compare").hidden = !cfg.simDone;
-    $("#comparateur").hidden = !cfg.simDone;
+    $("#comparateur").hidden = !simLaunched;
     $(".sim-status").textContent = { idle: t.idle, auth: t.auth, plugged: t.plugged, charging: t.charging, full: t.full, done: t.done }[state];
     $(".sim-power").textContent = (state === "charging" ? num(power, power < 10 ? 1 : 0) : "0") + " kW";
     $(".sim-energy").textContent = num(energy, 1) + " kWh";
@@ -383,6 +383,7 @@
     } else if (act === "start") {
       if (soc >= cfg.target) { say(t.mFull(cfg.target)); state = "full"; render(); return; }
       state = "charging"; say(t.mStart + limitNote());
+      simLaunched = true;
       clearInterval(timer); timer = setInterval(tick, 100);
     } else if (act === "stop") {
       clearInterval(timer);
@@ -550,6 +551,7 @@
 
   // ---------- Prix du carburant en direct (open data de l'État : prix-carburants.gouv.fr) ----------
   // Prix réels du jour : moyenne des stations à moins de 10 km du centre de la ville choisie.
+  var simLaunched = false;   // une charge a été lancée pendant cette visite : le comparateur peut s'ouvrir
   var fuelLive = null, fuelBusy = false;
   function getJSON(params) {
     var q = Object.keys(params).map(function (k) { return k + "=" + encodeURIComponent(params[k]); }).join("&");
@@ -794,6 +796,14 @@
   applyTwin();
   fillCars(); paintSettings();
   $(".sim-open").addEventListener("click", function () { $("#simulateur").classList.remove("sim-closed"); });
+  // « Ouvrir le comparateur » : comme « Ouvrir le simulateur », déplie la section et la fait défiler à l'écran
+  $(".cmp-open").addEventListener("click", function (e) {
+    var sec = $("#comparateur");
+    sec.classList.remove("cmp-closed");
+    e.currentTarget.setAttribute("aria-expanded", "true");
+    renderVerdict(); renderMonth(); renderTrip();
+    try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) { sec.scrollIntoView(); }
+  });
   $(".sim-more").addEventListener("click", function (e) {
     var open = $("#simulateur").classList.toggle("sim-collapsed") === false;
     e.currentTarget.setAttribute("aria-expanded", open ? "true" : "false");

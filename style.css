@@ -416,3 +416,12 @@ main.container { margin-top: -24px; padding-top: 0; }
 .sim-open { display: none; margin: 0; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 .sim-closed .sim-open { display: inline-block; }
 .sim-closed .reset-top { display: none; }
+
+/* ---- Comparateur fermé : seulement le titre, une phrase et le bouton « Ouvrir le comparateur » ---- */
+.cmp-closed > :not(.cmp-title):not(.cmp-intro):not(.cmp-open) { display: none; }
+#comparateur:not(.cmp-closed) > .cmp-title, #comparateur:not(.cmp-closed) > .cmp-intro { display: none; }
+.cmp-open { display: none; margin: 0; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.cmp-closed .cmp-open { display: inline-block; }
+.cmp-open:hover { filter: brightness(1.08); }
+.cmp-open:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 50%, transparent); outline-offset: 2px; }
+.cmp-intro { margin: 0 0 14px; }
