@@ -1,0 +1,21 @@
+{
+    // Débogage du site dans Chrome (installé en Flatpak).
+    // Le Chrome Flatpak ne peut pas lire ~/vev : on passe donc par le serveur local (port 8000)
+    // au lieu de file://. Le serveur est lancé par la tâche « serveur local » (tasks.json).
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "debug simulateur",
+            "url": "http://127.0.0.1:8000/",
+            "webRoot": "${workspaceFolder}",
+            "preLaunchTask": "serveur local",
+            "runtimeExecutable": "/var/lib/flatpak/exports/bin/com.google.Chrome",
+            // Profil de débogage dans un dossier que le sandbox Flatpak peut écrire
+            "userDataDir": "${env:HOME}/.var/app/com.google.Chrome/vscode-debug-profile",
+            // Connexion par port plutôt que par « pipe » (qui ne traverse pas le sandbox)
+            "port": 9222
+        }
+    ]
+}

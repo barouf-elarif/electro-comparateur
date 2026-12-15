@@ -1,0 +1,22 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            // Serveur local lancé avant le débogage (voir launch.json)
+            "label": "serveur local",
+            "type": "shell",
+            "command": "python3 -I -u -m http.server 8000 --bind 127.0.0.1",
+            "options": { "cwd": "${workspaceFolder}" },
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "python",
+                "pattern": { "regexp": "^__jamais__$" },
+                "background": {
+                    "activeAtBegin": true,
+                    "beginsPattern": "^Serving HTTP",
+                    "endsPattern": "^Serving HTTP"
+                }
+            }
+        }
+    ]
+}
