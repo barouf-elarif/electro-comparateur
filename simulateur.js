@@ -18,15 +18,15 @@
     { id: "model3lr", g: "tesla", n: { fr: "Tesla Model 3 Grande Autonomie", en: "Tesla Model 3 Long Range", es: "Tesla Model 3 Gran Autonomía" }, bat: 75, conso: 15, ac: 11, dc: 250 },
     { id: "modely", g: "tesla", n: "Tesla Model Y", bat: 60, conso: 15.5, ac: 11, dc: 175 },
     { id: "models", g: "tesla", n: "Tesla Model S", bat: 95, conso: 18, ac: 11, dc: 250 },
-    { id: "zoe", g: "autre", n: "Renault Zoé", bat: 52, conso: 17, ac: 22, dc: 50 },
-    { id: "megane", g: "autre", n: "Renault Mégane E-Tech", bat: 60, conso: 16, ac: 22, dc: 130 },
-    { id: "e208", g: "autre", n: "Peugeot e-208", bat: 48, conso: 15.5, ac: 11, dc: 100 },
-    { id: "id3", g: "autre", n: "Volkswagen ID.3", bat: 58, conso: 15.5, ac: 11, dc: 120 },
-    { id: "mg4", g: "autre", n: "MG4", bat: 64, conso: 16, ac: 11, dc: 140 },
-    { id: "ioniq5", g: "autre", n: "Hyundai Ioniq 5", bat: 77, conso: 17, ac: 11, dc: 230 },
-    { id: "ev6", g: "autre", n: "Kia EV6", bat: 77, conso: 17.5, ac: 11, dc: 235 },
-    { id: "500e", g: "autre", n: "Fiat 500e", bat: 42, conso: 14, ac: 11, dc: 85 },
-    { id: "spring", g: "autre", n: "Dacia Spring", bat: 27, conso: 14, ac: 7, dc: 30 },
+    { id: "zoe", g: "europe", n: "Renault Zoé", bat: 52, conso: 17, ac: 22, dc: 50 },
+    { id: "megane", g: "europe", n: "Renault Mégane E-Tech", bat: 60, conso: 16, ac: 22, dc: 130 },
+    { id: "e208", g: "europe", n: "Peugeot e-208", bat: 48, conso: 15.5, ac: 11, dc: 100 },
+    { id: "id3", g: "europe", n: "Volkswagen ID.3", bat: 58, conso: 15.5, ac: 11, dc: 120 },
+    { id: "mg4", g: "asie", n: "MG4", bat: 64, conso: 16, ac: 11, dc: 140 },
+    { id: "ioniq5", g: "asie", n: "Hyundai Ioniq 5", bat: 77, conso: 17, ac: 11, dc: 230 },
+    { id: "ev6", g: "asie", n: "Kia EV6", bat: 77, conso: 17.5, ac: 11, dc: 235 },
+    { id: "500e", g: "europe", n: "Fiat 500e", bat: 42, conso: 14, ac: 11, dc: 85 },
+    { id: "spring", g: "europe", n: "Dacia Spring", bat: 27, conso: 14, ac: 7, dc: 30 },
     { id: "perso", g: "perso", n: { fr: "Personnalisée…", en: "Custom…", es: "Personalizado…" }, bat: 60, conso: 16, ac: 11, dc: 150 }
   ];
   // Voitures thermiques à comparer : version, carburant (essence ou diesel), consommation mixte approximative en L/100 km (cycle WLTP).
@@ -77,8 +77,10 @@
     if (!cfg.thermalPicked && TWIN_DEFAULT[cfg.car]) pickThermal(TWIN_DEFAULT[cfg.car]);
   }
   var GROUPS = [
+    { g: "europe", n: { fr: "Marques européennes", en: "European brands", es: "Marcas europeas" } },
+    { g: "asie", n: { fr: "Marques asiatiques", en: "Asian brands", es: "Marcas asiáticas" } },
     { g: "tesla", n: "Tesla" },
-    { g: "autre", n: { fr: "Autres marques", en: "Other brands", es: "Otras marcas" } },
+    { g: "autre", n: { fr: "Autres", en: "Others", es: "Otros" } },
     { g: "perso", n: { fr: "À toi de choisir", en: "Your choice", es: "Tú eliges" } }
   ];
   // Puissances qu'on peut choisir à la borne selon la prise (kW)
@@ -408,7 +410,7 @@
   });
 
   // ---------- Réglages ----------
-  // Menu des voitures en deux groupes : Tesla, ou une autre marque
+  // Menu des voitures par groupes : marques européennes, asiatiques, puis Tesla et le reste
   // Deux menus « Voiture » (simulateur et comparateur) : même liste, même choix
   function fillCars() {
     var opts = GROUPS.map(function (gr) {
