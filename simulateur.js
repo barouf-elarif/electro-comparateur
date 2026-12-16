@@ -25,6 +25,8 @@
     { id: "mg4", g: "asie", n: "MG4", bat: 64, conso: 16, ac: 11, dc: 140 },
     { id: "ioniq5", g: "asie", n: "Hyundai Ioniq 5", bat: 77, conso: 17, ac: 11, dc: 230 },
     { id: "ev6", g: "asie", n: "Kia EV6", bat: 77, conso: 17.5, ac: 11, dc: 235 },
+    { id: "dolphin", g: "asie", n: "BYD Dolphin", bat: 60, conso: 16, ac: 11, dc: 88 },
+    { id: "seal", g: "asie", n: "BYD Seal", bat: 82, conso: 17, ac: 11, dc: 150 },
     { id: "500e", g: "europe", n: "Fiat 500e", bat: 42, conso: 14, ac: 11, dc: 85 },
     { id: "spring", g: "europe", n: "Dacia Spring", bat: 27, conso: 14, ac: 7, dc: 30 },
     { id: "perso", g: "perso", n: { fr: "Personnalisée…", en: "Custom…", es: "Personalizado…" }, bat: 60, conso: 16, ac: 11, dc: 150 }
@@ -65,7 +67,7 @@
   ];
   // Thermique proposée au départ pour chaque voiture électrique (tant qu'on n'en a pas choisi une soi-même)
   var TWIN_DEFAULT = { moyenne: "moy_e", model3: "bmw3_e", model3lr: "bmw3_e", modely: "bmwx3_e", models: "merce_e", zoe: "clio_e", megane: "megane_e",
-                       e208: "c208_e", id3: "golf_e", mg4: "ceed_e", ioniq5: "tucson_e", ev6: "sportage_e", "500e": "f500_e", spring: "sandero_e" };
+                       e208: "c208_e", id3: "golf_e", mg4: "ceed_e", ioniq5: "tucson_e", ev6: "sportage_e", dolphin: "golf_e", seal: "bmw3_e", "500e": "f500_e", spring: "sandero_e" };
   function thermalEntry() { return THERMALS.filter(function (t) { return t.id === cfg.thermal; })[0] || THERMALS[0]; }
   function pickThermal(id) {
     var t = THERMALS.filter(function (x) { return x.id === id; })[0]; if (!t) return;
@@ -345,9 +347,6 @@
       state === "charging" ? Math.round(power) + "kW" : "✓";
     var can = { badge: state === "idle" || state === "done", plug: state === "auth", start: state === "plugged", stop: state === "charging" || state === "full" };
     $$(".sim-btn").forEach(function (b) { b.disabled = !can[b.dataset.act]; });
-    // un seul connecteur : celui du lieu de charge choisi (AC à la maison et aux bornes publiques AC, DC pour la charge rapide)
-    var kind = placeKind();
-    $$('.sim-btn[data-plug]').forEach(function (b) { b.hidden = !!kind && b.dataset.plug !== kind; });
     $$(".sim-steps li").forEach(function (li) { li.classList.toggle("sim-current", !!can[li.dataset.step]); });
     var badge = $('[data-act="badge"]');
     if (state === "done") { badge.dataset.restart = "1"; badge.setAttribute("data-label", t.restart); }
@@ -380,7 +379,14 @@
       if (state === "done") reset();
       state = "auth"; say(t.mBadge);
     } else if (act === "plug") {
-      plug = b.dataset.plug; state = "plugged"; fillPowers();
+      plug = b.dataset.plug;
+      // les deux prises restent visibles : si le lieu de charge choisi ne va pas avec la prise, on passe au lieu qui va (DC en ville ou borne publique AC)
+      if (placeKind() && placeKind() !== plug) {
+        cfg.place = plug === "dc" ? "dcville" : "acpub";
+        cfg.price = cfg.prices[cfg.place]; saveCfg();
+        paintSettings(); renderMonth(); renderTimes(); renderTrip();
+      }
+      state = "plugged"; fillPowers();
       say(t.mPlug[plug] + limitNote());
     } else if (act === "start") {
       if (soc >= cfg.target) { say(t.mFull(cfg.target)); state = "full"; render(); return; }
