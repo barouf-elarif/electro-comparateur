@@ -322,6 +322,12 @@ main.container { margin-top: -24px; padding-top: 0; }
 .v-pub-line { margin: 12px 0 0; font-size: .95rem; }
 .v-pub-line b { color: var(--accent); white-space: nowrap; }
 .v-note { margin: 6px 0 0; font-size: .8rem; color: var(--muted); }
+.v-src { margin: 8px 0 0; font-size: .85rem; }
+.v-src a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.v-src a:hover { text-decoration: underline; }
+/* note des sources : ne pas passer sous l'en-tête fixe, et la surligner quand on arrive par le lien */
+.sim-note { scroll-margin-top: 80px; }
+.sim-note:target { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 6px; }
 @media (max-width: 560px) { .verdict { margin: -6px -10px 22px; padding: 16px 14px 12px; } .v-field { min-width: 0; flex: 1 1 100%; } }
 .v-field { display: block; }
 .v-field select, .v-field input[type=range] { display: block; width: 100%; margin-top: 4px; }
