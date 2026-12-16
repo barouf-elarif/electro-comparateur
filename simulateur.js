@@ -444,7 +444,16 @@
     $(".set-trip").value = cfg.trip; $(".set-tripkm").value = cfg.tripKm;
     $(".set-trip-custom").hidden = cfg.trip !== "custom";
     var e = carEntry();
-    $(".set-info").textContent = tr().info({ ac: kw(c.ac), dc: kw(c.dc) }, Math.round(c.bat / c.conso * 100)) + (e.g === "tesla" ? tr().tesla : "");
+    var CHIPS = [
+      ["🔋", { fr: "Batterie", en: "Battery", es: "Batería" }, num(c.bat, c.bat % 1 ? 1 : 0) + " kWh"],
+      ["📉", { fr: "Consommation", en: "Consumption", es: "Consumo" }, num(c.conso, c.conso % 1 ? 1 : 0) + " kWh/100 km"],
+      ["🛣️", { fr: "Autonomie (batterie pleine)", en: "Range (full battery)", es: "Autonomía (batería llena)" }, "≈ " + Math.round(c.bat / c.conso * 100) + " km"],
+      ["🔌", { fr: "Charge max en AC", en: "Max AC charging", es: "Carga máx. en AC" }, kw(c.ac) + " kW"],
+      ["⚡", { fr: "Charge max en DC", en: "Max DC charging", es: "Carga máx. en DC" }, kw(c.dc) + " kW"]
+    ];
+    $(".set-info").innerHTML = '<span class="ci-name">' + (e.g === "perso" ? L({ fr: "Ma voiture", en: "My car", es: "Mi coche" }) : L(e.n)) + "</span>" +
+      CHIPS.map(function (x) { return '<span class="ci"><span class="ci-l">' + x[0] + " " + L(x[1]) + '</span><b>' + x[2] + "</b></span>"; }).join("") +
+      (e.g === "tesla" ? '<span class="ci-note">' + tr().tesla.replace(/^ · /, "") + "</span>" : "");
     $(".sim-car-name").textContent = e.g === "perso" ? L({ fr: "Ma voiture", en: "My car", es: "Mi coche" }) : L(e.n);
     $(".sim").dataset.brand = e.g;
     // les menus déroulants ne peuvent pas cacher les traductions : on écrit le texte dans la bonne langue

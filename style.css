@@ -209,7 +209,12 @@ html body::after { right: 0; transform: scaleX(-1); }
 .set-trip-custom[hidden] { display: none; }
 .sim-settings { padding: 4px 16px 6px; }
 .sim-settings .set-grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
-.set-info { display: inline-block; padding: 6px 10px; border-radius: 8px; background: var(--chip-bg); color: var(--chip-text); font-weight: 600; }
+.set-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; padding: 12px; border-radius: 12px; background: var(--chip-bg); color: var(--chip-text); }
+.set-info .ci-name { grid-column: 1 / -1; font-weight: 800; font-size: 1rem; }
+.set-info .ci { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--card); color: var(--text); }
+.set-info .ci-l { font-size: .75rem; color: var(--muted); }
+.set-info .ci b { font-size: 1.05rem; color: var(--accent); }
+.set-info .ci-note { grid-column: 1 / -1; font-size: .8rem; color: var(--muted); }
 .sim-msg { min-height: 0; margin: 14px 0 0; }
 .sim-msg.on { padding: 10px 14px; border-radius: 10px; border-left: 4px solid var(--accent); background: var(--chip-bg); }
 .sim-compare { margin-top: 16px; padding: 14px 16px 16px; }
