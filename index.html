@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simulateur de recharge</title>
   <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <!-- Installation comme une application (même principe que le CV) -->
+  <link rel="manifest" href="icones/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <meta name="theme-color" content="#1b2b3a">
+  <script>if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});</script>
   <meta name="description" content="Simule la recharge d'une voiture électrique : badge, branchement Type 2 ou CCS2, charge en direct, et comparatif avec le diesel et l'essence.">
   <script src="themes.js"></script>
   <script>/* Thème : le même que sur le CV (même mémoire en ligne) ; ici tous les thèmes sont ouverts, sans déblocage ; sinon le réglage de l'appareil */

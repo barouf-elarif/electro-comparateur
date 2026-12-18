@@ -21,6 +21,8 @@ Le site est en HTML, CSS et JavaScript, sans outil de build, sans framework et s
 | `themes.css`, `themes.js` | Thèmes de couleurs **générés** : ne pas les modifier à la main |
 | `outils/themes.py` | Régénère les thèmes à partir du dépôt du CV voisin : `python3 outils/themes.py ../stage-at-vev` |
 | `icone.svg` | Icône du site |
+| `icones/` | Installation comme une application : `manifest.webmanifest` et icônes PNG (tirées de `icone.svg`) |
+| `sw.js` | Service worker minimal, sans cache : Chrome l'exige pour proposer l'installation (comme sur le CV) |
 | `.nojekyll` | Demande à GitHub Pages de publier les fichiers tels quels |
 | `README.md` | Présentation publique, sources des prix |
 
