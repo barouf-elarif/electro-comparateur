@@ -95,7 +95,7 @@ html:not([lang="fr"]) [data-lang="fr"], html:not([lang="en"]) [data-lang="en"], 
 .sim[data-plug="dc"] .sim-cable { stroke-width: 8; }
 .sim[data-state="charging"] .sim-cable { stroke: var(--accent); stroke-dasharray: 10 8; animation: sim-flow .6s linear infinite; }
 @keyframes sim-flow { to { stroke-dashoffset: -18; } }
-.sim-body { fill: #2f6fdb; opacity: .9; }
+.sim-body { fill: var(--accent); opacity: .9; }   /* couleur de la voiture : celle du thème choisi */
 .sim-window { fill: var(--card); opacity: .85; }
 .sim-wheel { fill: var(--text); }
 .sim-bat-bg { fill: var(--card); stroke: var(--text); stroke-width: 1.5; }
