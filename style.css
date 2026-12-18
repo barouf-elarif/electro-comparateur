@@ -436,3 +436,20 @@ main.container { margin-top: -24px; padding-top: 0; }
 .cmp-open:hover { filter: brightness(1.08); }
 .cmp-open:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 50%, transparent); outline-offset: 2px; }
 .cmp-intro { margin: 0 0 14px; }
+
+/* Rapport PDF d'une charge : caché à l'écran, seul imprimé pendant l'export (couleurs fixes, quel que soit le thème) */
+.sim-pdf { margin-top: 12px; }
+.sim-print { display: none; }
+@media print {
+  body.printing > :not(.sim-print) { display: none !important; }
+  body.printing { background: #fff !important; color: #1b2b3a; }
+  body.printing .sim-print { display: block; font: 11pt/1.45 system-ui, sans-serif; color: #1b2b3a; }
+  .sim-print h1 { font-size: 20pt; margin: 0 0 2pt; color: #1b2b3a; }
+  .sim-print .pr-date { margin: 0 0 14pt; color: #5f6f7c; }
+  .sim-print h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 3pt; border-bottom: 2pt solid #2a9d8f; color: #1b2b3a; }
+  .sim-print table { width: 100%; border-collapse: collapse; }
+  .sim-print th, .sim-print td { text-align: left; padding: 5pt 6pt; border-bottom: 1px solid #dde7ea; vertical-align: top; }
+  .sim-print th { width: 38%; font-weight: 600; color: #5f6f7c; }
+  .sim-print .pr-total th, .sim-print .pr-total td { font-weight: 800; color: #1b2b3a; background: #e6f4f2; }
+  .sim-print .pr-note { margin-top: 18pt; font-size: 8.5pt; color: #5f6f7c; }
+}

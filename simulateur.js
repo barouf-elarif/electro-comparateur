@@ -251,7 +251,7 @@
   function fuel() { return FUELS[cfg.fuel] || FUELS.diesel; }
 
   // ---------- La charge en direct ----------
-  var state, plug, soc, energy, minutes, power, maxPower, timer, tapered;
+  var state, plug, soc, energy, minutes, power, maxPower, timer, tapered, startSoc, lastCharge = null;
   function reset() {
     clearInterval(timer);
     state = "idle"; plug = null; soc = cfg.start; energy = 0; minutes = 0; power = 0; maxPower = 0; tapered = false;
@@ -293,6 +293,70 @@
     var km = e / c.conso * 100, l = km / 100 * cfg.tConso;
     return { km: km, elec: e * cfg.price, home: e * cfg.home, fuel: l * (cfg.tFuel === "diesel" ? cfg.dPrice : cfg.ePrice),
              co2Fuel: l * FUELS[cfg.tFuel].co2, co2Elec: e * CO2_ELEC };
+  }
+
+  // ---------- Rapport PDF de la charge ----------
+  // À l'arrêt, on garde un relevé de la charge (les réglages peuvent changer ensuite).
+  // Le PDF passe par l'impression du navigateur (« Enregistrer au format PDF ») : aucune bibliothèque.
+  function snapshot(x) {
+    var c = car(), kind = plug, live = cfg.live && fuelLive && fuelLive.n;
+    return { date: new Date(), car: cfg.car, bat: c.bat, place: cfg.place, plug: kind, pmax: maxPower,
+             real: Math.min(maxPower, kind === "ac" ? c.ac : c.dc), s0: startSoc, s1: soc, e: energy, m: minutes, price: cfg.price, x: x,
+             thermal: cfg.thermal, tFuel: cfg.tFuel, tConso: cfg.tConso, fuelPrice: cfg.tFuel === "diesel" ? cfg.dPrice : cfg.ePrice,
+             city: live ? cityName(cfg.city) : null, manual: !cfg.live };
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
+  var printBox = null;
+  function exportPdf() {
+    var r = lastCharge; if (!r) return;
+    var lang = html.lang || "fr", x = r.x, saved = x.fuel - x.elec, co2 = x.co2Fuel - x.co2Elec;
+    var carName = r.car === "perso" ? L({ fr: "Voiture personnalisée", en: "Custom car", es: "Coche personalizado" }) + " (" + kw(r.bat) + " kWh)"
+                                    : L((CARS.filter(function (c) { return c.id === r.car; })[0] || CARS[0]).n);
+    var th = THERMALS.filter(function (t) { return t.id === r.thermal; })[0] || THERMALS[0], fuelN = L(FUELS[r.tFuel].n).toLowerCase();
+    var thName = (th.id === "perso" ? L({ fr: "Thermique", en: "Fuel car", es: "Coche de combustión" }) : L(th.n) + (th.v ? " " + th.v : "")) + " (" + fuelN + ", " + lPer100(r.tConso) + ")";
+    var place = L(PLACES.filter(function (p) { return p.id === r.place; })[0].n);
+    var fuelSrc = r.manual ? L({ fr: "prix saisi à la main", en: "price entered by hand", es: "precio introducido a mano" })
+                : r.city ? L({ fr: "moyenne des stations autour de " + r.city + ", en direct", en: "average of the stations around " + r.city + ", live", es: "media de las estaciones alrededor de " + r.city + ", en directo" })
+                : L({ fr: "prix par défaut", en: "default price", es: "precio por defecto" });
+    var when = r.date.toLocaleString(lang === "en" ? "en-GB" : lang === "es" ? "es-ES" : "fr-FR", { dateStyle: "long", timeStyle: "short" });
+    var row = function (k, v) { return "<tr><th>" + esc(k) + "</th><td>" + esc(v) + "</td></tr>"; };
+    var url = location.href.split("#")[0].split("?")[0];
+    printBox = printBox || document.body.appendChild(Object.assign(document.createElement("div"), { className: "sim-print" }));
+    printBox.innerHTML =
+      "<h1>🧾 " + esc(L({ fr: "Rapport de charge", en: "Charging report", es: "Informe de carga" })) + "</h1>" +
+      "<p class=\"pr-date\">" + esc(when) + "</p>" +
+      "<h2>🔋 " + esc(L({ fr: "La charge", en: "The charge", es: "La carga" })) + "</h2><table>" +
+      row(L({ fr: "Voiture", en: "Car", es: "Coche" }), carName) +
+      row(L({ fr: "Lieu de charge", en: "Charging place", es: "Lugar de carga" }), place) +
+      row(L({ fr: "Prise", en: "Plug", es: "Conector" }), (r.plug === "dc" ? "Combo CCS2 (DC)" : "Type 2 (AC)") + " · " +
+          L({ fr: "borne ", en: "charger ", es: "cargador " }) + kw(r.pmax) + " kW, " + L({ fr: "max réel ", en: "real max ", es: "máx. real " }) + kw(r.real) + " kW") +
+      row(L({ fr: "Batterie", en: "Battery", es: "Batería" }), Math.round(r.s0) + " % → " + Math.round(r.s1) + " %") +
+      row(L({ fr: "Énergie", en: "Energy", es: "Energía" }), num(r.e, 1) + " kWh") +
+      row(L({ fr: "Durée", en: "Duration", es: "Duración" }), fmtTime(r.m)) +
+      row(L({ fr: "Prix du kWh", en: "Price per kWh", es: "Precio del kWh" }), euro(r.price) + "/kWh") +
+      "<tr class=\"pr-total\"><th>" + esc(L({ fr: "Coût de la charge", en: "Cost of the charge", es: "Coste de la carga" })) + "</th><td>" + esc(euro(x.elec)) + "</td></tr></table>" +
+      "<h2>⚖️ " + esc(L({ fr: "Comparé à une voiture thermique", en: "Compared with a fuel car", es: "Comparado con un coche de combustión" })) + "</h2><table>" +
+      row(L({ fr: "Autonomie ajoutée", en: "Range added", es: "Autonomía añadida" }), "≈ " + Math.round(x.km) + " km") +
+      row(L({ fr: "Voiture thermique", en: "Fuel car", es: "Coche de combustión" }), thName) +
+      row(L({ fr: "Prix du carburant", en: "Fuel price", es: "Precio del combustible" }), euro(r.fuelPrice, 3) + "/L (" + fuelSrc + ")") +
+      row(L({ fr: "Mêmes km en thermique", en: "Same km with fuel", es: "Mismos km con combustible" }), euro(x.fuel)) +
+      "<tr class=\"pr-total\"><th>" + esc(saved >= 0 ? L({ fr: "Économie", en: "Savings", es: "Ahorro" }) : L({ fr: "Surcoût", en: "Extra cost", es: "Sobrecoste" })) + "</th><td>" + esc(euro(Math.abs(saved))) + "</td></tr>" +
+      row("CO₂", num(x.co2Fuel, 1) + " kg " + L({ fr: "en thermique", en: "with fuel", es: "con combustible" }) + ", " + num(x.co2Elec, 1) + " kg " +
+          L({ fr: "en électrique", en: "electric", es: "en eléctrico" }) + " → " + num(Math.max(0, co2), 1) + " kg " + L({ fr: "évités", en: "avoided", es: "evitados" })) +
+      "</table>" +
+      "<p class=\"pr-note\">" + esc(L({
+        fr: "Charge simulée : les valeurs des voitures (batterie, consommation, puissance) sont approximatives. CO₂ : environ 50 g par kWh d’électricité en France. Sources des prix et des chiffres : ",
+        en: "Simulated charge: car values (battery, consumption, power) are approximate. CO₂: about 50 g per kWh of electricity in France. Sources of prices and figures: ",
+        es: "Carga simulada: los valores de los coches (batería, consumo, potencia) son aproximados. CO₂: unos 50 g por kWh de electricidad en Francia. Fuentes de los precios y las cifras: " })) +
+      esc(url) + "#sources</p>";
+    // nom du fichier proposé = titre de la page pendant l'impression
+    var title = document.title, d = r.date, pad = function (n) { return String(n).padStart(2, "0"); };
+    document.title = L({ fr: "Charge", en: "Charge", es: "Carga" }) + " " + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + "h" + pad(d.getMinutes());
+    document.body.classList.add("printing");
+    var done = function () { document.body.classList.remove("printing"); document.title = title; window.removeEventListener("afterprint", done); };
+    window.addEventListener("afterprint", done);
+    window.print();
+    setTimeout(done, 1000);   // si « afterprint » n'arrive pas (certains téléphones)
   }
 
   function say(msg) { var m = $(".sim-msg"); m.textContent = msg; m.classList.toggle("on", !!msg); }
@@ -345,7 +409,8 @@
     $(".sim-screen-text").textContent =
       state === "idle" ? "--" : state === "auth" ? "OK" : state === "plugged" ? plug.toUpperCase() :
       state === "charging" ? Math.round(power) + "kW" : "✓";
-    var can = { badge: state === "idle" || state === "done", plug: state === "auth", start: state === "plugged", stop: state === "charging" || state === "full" };
+    var can = { badge: state === "idle" || state === "done", plug: state === "auth", start: state === "plugged", stop: state === "charging" || state === "full", pdf: state === "done" && !!lastCharge };
+    $(".sim-pdf").hidden = !can.pdf;
     $$(".sim-btn").forEach(function (b) { b.disabled = !can[b.dataset.act]; });
     $$(".sim-steps li").forEach(function (li) { li.classList.toggle("sim-current", !!can[li.dataset.step]); });
     var badge = $('[data-act="badge"]');
@@ -375,6 +440,7 @@
     var b = e.target.closest(".sim-btn");
     if (!b || b.disabled) return;
     var act = b.dataset.act, t = tr();
+    if (act === "pdf") { exportPdf(); return; }
     if (act === "badge") {
       if (state === "done") reset();
       state = "auth"; say(t.mBadge);
@@ -389,6 +455,7 @@
       state = "plugged"; fillPowers();
       say(t.mPlug[plug] + limitNote());
     } else if (act === "start") {
+      startSoc = soc;   // batterie au départ, pour le rapport PDF
       if (soc >= cfg.target) { say(t.mFull(cfg.target)); state = "full"; render(); return; }
       state = "charging"; say(t.mStart + limitNote());
       simLaunched = true;
@@ -397,6 +464,7 @@
       clearInterval(timer);
       var x = compare(energy);
       state = "done"; power = 0;
+      lastCharge = snapshot(x);
       cfg.simDone = true; saveCfg();
       say(t.ticket(num(energy, 1), fmtTime(minutes), num(x.elec, 2), num(cfg.price, 2)) + t.save(Math.round(x.km), num(x.fuel, 2), thermalName()));
     }
