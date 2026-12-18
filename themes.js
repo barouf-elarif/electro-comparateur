@@ -38,12 +38,12 @@ window.THEMES_CV = [
 {
 "id": "chess",
 "nom": "♟️ Chess",
-"groupe": "labo"
+"groupe": "base"
 },
 {
 "id": "neon",
 "nom": "🌆 Néon",
-"groupe": "labo"
+"groupe": "base"
 },
 {
 "id": "retro",
@@ -63,7 +63,7 @@ window.THEMES_CV = [
 {
 "id": "espace",
 "nom": "🚀 Espace",
-"groupe": "labo"
+"groupe": "base"
 },
 {
 "id": "sakura",
@@ -78,7 +78,7 @@ window.THEMES_CV = [
 {
 "id": "volcan",
 "nom": "🌋 Volcan",
-"groupe": "labo"
+"groupe": "base"
 },
 {
 "id": "bonbon",
