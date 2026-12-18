@@ -354,6 +354,13 @@
         if (sel.value === "auto") delete html.dataset.theme; else html.dataset.theme = sel.value;
         try { localStorage.setItem("theme", sel.value); } catch (e) {}
       });
+      // thème changé dans le CV (autre onglet, même domaine) : on l'applique ici tout de suite, sans recharger
+      window.addEventListener("storage", function (e) {
+        if (e.key !== "theme") return;
+        if ((window.THEMES_CV || []).some(function (x) { return x.id === e.newValue; })) html.dataset.theme = e.newValue;
+        else delete html.dataset.theme;
+        fill();
+      });
       new MutationObserver(fill).observe(html, { attributes: true, attributeFilter: ["lang"] });
       fill();
     })();
