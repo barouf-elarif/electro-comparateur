@@ -7,9 +7,9 @@
   <link rel="icon" href="icone.svg" type="image/svg+xml">
   <meta name="description" content="Simule la recharge d'une voiture électrique : badge, branchement Type 2 ou CCS2, charge en direct, et comparatif avec le diesel et l'essence.">
   <script src="themes.js"></script>
-  <script>/* Thème : le même que sur le CV (même mémoire en ligne), seulement s'il est débloqué ; sinon le réglage de l'appareil */
-  try { var t = localStorage.getItem("theme"), u = JSON.parse(localStorage.getItem("unlocked") || "[]"), th = (window.THEMES_CV || []).filter(function (x) { return x.id === t; })[0];
-    if (th && (th.groupe === "base" || (th.groupe === "secret" && u.indexOf(t) > -1) || (th.groupe === "labo" && u.indexOf("labo") > -1 && (location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))))) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <script>/* Thème : le même que sur le CV (même mémoire en ligne) ; ici tous les thèmes sont ouverts, sans déblocage ; sinon le réglage de l'appareil */
+  try { var t = localStorage.getItem("theme");
+    if ((window.THEMES_CV || []).some(function (x) { return x.id === t; })) document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="themes.css">
 </head>
@@ -326,7 +326,7 @@
     })();
   </script>
   <script>
-    // Menu des thèmes : les thèmes du CV que tu as débloqués (la liste vient de themes.js)
+    // Menu des thèmes : tous les thèmes du CV, même les secrets et ceux du labo (la liste vient de themes.js)
     (function () {
       var sel = document.querySelector(".theme-select"), html = document.documentElement;
       var T = {
@@ -338,15 +338,12 @@
       };
       var NOMS = { light: { en: "☀️ Light", es: "☀️ Claro" }, dark: { en: "🌙 Dark", es: "🌙 Oscuro" }, violet: { en: "🟣 Purple", es: "🟣 Morado" }, vert: { en: "🟢 Green", es: "🟢 Verde" }, orange: { en: "🟠 Orange", es: "🟠 Naranja" }, eclipse: { en: "🌑 Eclipse", es: "🌑 Eclipse" } };
       function lang() { return html.lang || "fr"; }
-      function unlocked() { try { return JSON.parse(localStorage.getItem("unlocked") || "[]"); } catch (e) { return []; } }
       function fill() {
-        var u = unlocked(), l = lang(), cur = html.dataset.theme || "auto";
+        var l = lang(), cur = html.dataset.theme || "auto";
         var opt = function (id, nom) { return '<option value="' + id + '"' + (id === cur ? " selected" : "") + ">" + nom + "</option>"; };
         var out = opt("auto", T.auto[l]);
         ["base", "secret", "labo"].forEach(function (g) {
-          var list = (window.THEMES_CV || []).filter(function (x) {
-            return x.groupe === g && (g === "base" || (g === "secret" ? u.indexOf(x.id) > -1 : u.indexOf("labo") > -1 && (location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))));
-          });
+          var list = (window.THEMES_CV || []).filter(function (x) { return x.groupe === g; });
           if (!list.length) return;
           out += '<optgroup label="' + T[g][l] + '">' + list.map(function (x) { return opt(x.id, (NOMS[x.id] && NOMS[x.id][l]) || x.nom); }).join("") + "</optgroup>";
         });

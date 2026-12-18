@@ -34,7 +34,7 @@ Le site est en HTML, CSS et JavaScript, sans outil de build, sans framework et s
   - `CITIES` : grandes villes avec leurs coordonnées ;
   - `ABRP_CAR` : codes de voitures pour le lien ABRP.
 - **Réglages** : un seul objet `cfg`, enregistré dans `localStorage["sim-cfg"]` par `saveCfg()`. Pour ajouter un réglage, mettre sa valeur par défaut dans l'objet `d` au début. Les anciens réglages sont migrés avec le champ `v`.
-- **Autres clés de `localStorage`** : `sim-tab-<groupe>` (onglet choisi par section), `lang`, `theme` et `unlocked`. Les trois dernières sont partagées avec le CV, qui est sur le même domaine github.io.
+- **Autres clés de `localStorage`** : `sim-tab-<groupe>` (onglet choisi par section), `lang` et `theme`. Les deux dernières sont partagées avec le CV, qui est sur le même domaine github.io. Le simulateur ouvre tous les thèmes du CV (même les secrets et ceux du labo) : il ne lit pas la clé `unlocked` du CV.
 - **Événements** : un écouteur `input` et un écouteur `change` sur `root` appellent `onSetting()`. Cette fonction met `cfg` à jour, puis appelle `paintSettings()` et les `render*()`.
 - **Affichage** : `render()` (simulateur), `renderMonth()`, `renderVerdict()`, `renderTrip()`, `renderTimes()`, etc. Il faut toujours réafficher après un changement de `cfg`.
 - **Prix du carburant** : `fetchFuel()` interroge l'API ouverte data.economie.gouv.fr (jeu « prix-des-carburants-en-france-flux-instantane-v2 »). Elle fait la moyenne des stations dans un rayon de `RADIUS_KM` autour de la ville. L'API autorise les appels depuis un navigateur (CORS `*`). En cas d'échec, `defaultFuel()` revient aux prix par défaut.
