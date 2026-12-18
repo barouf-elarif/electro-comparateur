@@ -439,6 +439,9 @@ main.container { margin-top: -24px; padding-top: 0; }
 
 /* Rapport PDF d'une charge : caché à l'écran, seul imprimé pendant l'export (couleurs fixes, quel que soit le thème) */
 .sim-pdf { margin-top: 12px; }
+.cmp-export { margin-top: 12px; }
+.sim-plug-hint { flex-basis: 100%; color: var(--muted); font-size: .78rem; }
+.sim-plug-hint[hidden] { display: none; }
 .sim-print { display: none; }
 @media print {
   body.printing > :not(.sim-print) { display: none !important; }

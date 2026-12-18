@@ -109,11 +109,12 @@
               <span class="sim-label"><span data-lang="fr">Brancher :</span><span data-lang="en">Plug in:</span><span data-lang="es">Conectar:</span></span>
               <button type="button" class="sim-btn" data-act="plug" data-plug="ac">🔌 Type 2 <small>AC · 3,7–22 kW</small></button>
               <button type="button" class="sim-btn" data-act="plug" data-plug="dc">⚡ Combo CCS2 <small>DC · 50–350 kW</small></button>
+              <small class="sim-plug-hint"><span data-lang="fr">La prise dépend du lieu de charge : change-le dans « Réglages et prix du kWh ».</span><span data-lang="en">The plug depends on the charging place: change it in “Settings and kWh prices”.</span><span data-lang="es">El conector depende del lugar de carga: cámbialo en «Ajustes y precios del kWh».</span></small>
             </li>
             <li data-step="start"><button type="button" class="sim-btn sim-go" data-act="start">▶ <span data-lang="fr">Démarrer la charge</span><span data-lang="en">Start charging</span><span data-lang="es">Iniciar la carga</span></button></li>
             <li data-step="stop"><button type="button" class="sim-btn sim-stop" data-act="stop">■ <span data-lang="fr">Arrêter et libérer la borne</span><span data-lang="en">Stop and release the charger</span><span data-lang="es">Detener y liberar el cargador</span></button></li>
           </ol>
-          <button type="button" class="sim-btn sim-pdf" data-act="pdf" hidden>📄 <span data-lang="fr">Exporter la charge en PDF</span><span data-lang="en">Export the charge as PDF</span><span data-lang="es">Exportar la carga en PDF</span></button>
+          <button type="button" class="sim-btn sim-pdf" data-act="pdf" hidden>📄 <span data-lang="fr">Exporter la charge</span><span data-lang="en">Export the charge</span><span data-lang="es">Exportar la carga</span></button>
         </div>
       </div>
       <p class="sim-msg" role="status" aria-live="polite"></p>
@@ -200,6 +201,7 @@
         <p class="v-pub-line">💡 <span data-lang="fr">Même sans prise à la maison, en ne chargeant qu’aux bornes publiques au prix choisi plus haut, tu économises encore</span><span data-lang="en">Even without a plug at home, charging only at public chargers at the price chosen above, you still save</span><span data-lang="es">Incluso sin enchufe en casa, cargando solo en cargadores públicos al precio elegido arriba, sigues ahorrando</span> <b class="v-pub">—</b> <span data-lang="fr">par an.</span><span data-lang="en">a year.</span><span data-lang="es">al año.</span></p>
         <p class="v-note"><span data-lang="fr">Comparé à la voiture thermique choisie plus haut. Change de voiture ou de ville : tout se recalcule.</span><span data-lang="en">Compared with the fuel car chosen above. Change the car or the city: everything is recalculated.</span><span data-lang="es">Comparado con el coche de combustión elegido arriba. Cambia el coche o la ciudad: todo se vuelve a calcular.</span></p>
         <p class="v-src"><a href="#sources">📚 <span data-lang="fr">D’où viennent ces chiffres ? Voir les sources</span><span data-lang="en">Where do these figures come from? See the sources</span><span data-lang="es">¿De dónde salen estas cifras? Ver las fuentes</span></a></p>
+        <button type="button" class="sim-btn cmp-export" data-act="cmpx">📄 <span data-lang="fr">Exporter la comparaison</span><span data-lang="en">Export the comparison</span><span data-lang="es">Exportar la comparación</span></button>
       </div>
       <div class="sim-compare" data-group="cmp">
         <div class="cmp-head">
