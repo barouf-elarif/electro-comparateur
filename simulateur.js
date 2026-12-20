@@ -74,9 +74,19 @@
     cfg.thermal = id;
     if (id !== "perso") { cfg.tFuel = t.f; cfg.tConso = t.c; }
   }
-  // Choisir une voiture électrique propose sa thermique « jumelle », sauf si on a déjà choisi la sienne
-  function applyTwin() {
-    if (!cfg.thermalPicked && TWIN_DEFAULT[cfg.car]) pickThermal(TWIN_DEFAULT[cfg.car]);
+  // Thermique « jumelle » de la voiture électrique.
+  // Au démarrage, on ne remplace pas une thermique choisie à la main (force absent).
+  // Quand on change de voiture électrique (force = true), la jumelle est toujours choisie,
+  // dans le même carburant que la thermique d'avant (essence ou diesel) quand cette version existe.
+  function applyTwin(force) {
+    var twin = TWIN_DEFAULT[cfg.car];
+    if (!twin || (!force && cfg.thermalPicked)) return;
+    if (cfg.tFuel === "diesel") {
+      var d = twin.replace(/_e$/, "_d");
+      if (THERMALS.some(function (x) { return x.id === d; })) twin = d;
+    }
+    pickThermal(twin);
+    cfg.thermalPicked = false;
   }
   var GROUPS = [
     { g: "europe", n: { fr: "Marques européennes", en: "European brands", es: "Marcas europeas" } },
@@ -630,7 +640,7 @@
       cfg.car = el.value;
       var c = CARS.filter(function (x) { return x.id === cfg.car; })[0];
       if (cfg.car !== "perso" && c) { cfg.bat = c.bat; cfg.conso = c.conso; cfg.ac = c.ac; cfg.dc = c.dc; }
-      applyTwin();
+      applyTwin(true);
     }
     if (el.matches(".set-bat")) cfg.bat = readNum(el, 15, 130, 60);
     if (el.matches(".set-conso")) cfg.conso = readNum(el, 10, 35, 16);
