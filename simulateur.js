@@ -298,7 +298,10 @@
     if (s < 50) f = 1;
     else if (s < 80) f = 1 - (s - 50) / 30 * 0.6;    // 100 % -> 40 %
     else f = 0.4 - (s - 80) / 20 * 0.35;             // 40 % -> 5 %
-    return Math.min(capFor(kind), Math.max(Math.min(5, m), m * f));   // en 800 V sur Superchargeur : plafond plat, puis la baisse normale
+    // En 800 V sur Superchargeur : la batterie suit sa propre courbe (celle de la voiture) et la borne la plafonne à SC_800,
+    // donc palier plat jusque vers 80 %, quelle que soit la puissance affichée de la borne au-dessus de 100 kW (comme dans les essais)
+    if (boosted(kind) && p > SC_800) return Math.min(SC_800, Math.max(5, c.dc * f));
+    return Math.max(Math.min(5, m), m * f);
   }
   // Temps (minutes) pour aller d'un niveau à un autre avec une puissance de borne donnée
   function chargeTime(p, kind, from, to) {
