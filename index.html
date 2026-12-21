@@ -48,7 +48,7 @@
       </p>
       <button type="button" class="sim-open" aria-expanded="false">▶ <span data-lang="fr">Ouvrir le simulateur</span><span data-lang="en">Open the simulator</span><span data-lang="es">Abrir el simulador</span></button>
       <div class="set-grid sim-mini">
-          <label class="set-field set-wide">🚗 <span data-lang="fr">Voiture à recharger</span><span data-lang="en">Car to charge</span><span data-lang="es">Coche que cargar</span><select autocomplete="off" class="set-car"></select></label>
+          <div class="set-field set-wide"><label for="sel-car">🚗 <span data-lang="fr">Voiture à recharger</span><span data-lang="en">Car to charge</span><span data-lang="es">Coche que cargar</span></label><select id="sel-car" autocomplete="off" class="set-car"></select></div>
           <label class="set-field set-custom">🔋 <span data-lang="fr">Batterie (kWh)</span><span data-lang="en">Battery (kWh)</span><span data-lang="es">Batería (kWh)</span><input autocomplete="off" type="number" class="set-bat" min="15" max="130" step="1"></label>
           <label class="set-field set-custom">📉 <span data-lang="fr">Consommation (kWh/100 km)</span><span data-lang="en">Consumption (kWh/100 km)</span><span data-lang="es">Consumo (kWh/100 km)</span><input autocomplete="off" type="number" class="set-conso" min="10" max="35" step="0.5"></label>
           <label class="set-field set-custom">🔌 <span data-lang="fr">Charge max en AC (kW)</span><span data-lang="en">Max AC charging (kW)</span><span data-lang="es">Carga máx. en AC (kW)</span><input autocomplete="off" type="number" class="set-maxac" min="3" max="22" step="0.1"></label>
@@ -94,12 +94,12 @@
               <dt><span data-lang="fr">Batterie</span><span data-lang="en">Battery</span><span data-lang="es">Batería</span></dt><dd class="sim-soc">20 %</dd>
               <dt><span data-lang="fr">Durée</span><span data-lang="en">Time</span><span data-lang="es">Duración</span></dt><dd class="sim-time">0 min</dd>
             </dl>
-            <label class="sim-speed sim-power-select">⚡ <span data-lang="fr">Puissance de la borne</span><span data-lang="en">Charger power</span><span data-lang="es">Potencia del cargador</span>
-              <select autocomplete="off" disabled><option>—</option></select>
-            </label>
-            <label class="sim-speed">⏩ <span data-lang="fr">Vitesse de la simulation</span><span data-lang="en">Simulation speed</span><span data-lang="es">Velocidad de la simulación</span>
-              <select autocomplete="off" class="sim-speed-sel"><option value="120">×120</option><option value="600" selected>×600</option><option value="1800">×1800</option></select>
-            </label>
+            <div class="sim-speed sim-power-select"><label for="sel-power">⚡ <span data-lang="fr">Puissance de la borne</span><span data-lang="en">Charger power</span><span data-lang="es">Potencia del cargador</span></label>
+              <select id="sel-power" autocomplete="off" disabled><option>—</option></select>
+            </div>
+            <div class="sim-speed"><label for="sel-speed">⏩ <span data-lang="fr">Vitesse de la simulation</span><span data-lang="en">Simulation speed</span><span data-lang="es">Velocidad de la simulación</span></label>
+              <select id="sel-speed" autocomplete="off" class="sim-speed-sel"><option value="120">×120</option><option value="600" selected>×600</option><option value="1800">×1800</option></select>
+            </div>
           </div>
         </div>
         <div class="sim-panel">
@@ -161,9 +161,9 @@
         <h2 class="v-title">🏆 <span data-lang="fr">Passer à l’électrique, ça vaut le coup ?</span><span data-lang="en">Is switching to electric worth it?</span><span data-lang="es">¿Vale la pena pasarse al eléctrico?</span></h2>
         <div class="v-block v-block-city">
           <h3 class="v-step">⛽ <span data-lang="fr">Choisis ta ville et sélectionne le véhicule thermique à comparer</span><span data-lang="en">Choose your city and select the fuel vehicle to compare</span><span data-lang="es">Elige tu ciudad y selecciona el vehículo de combustión con el que comparar</span></h3>
-          <div class="v-controls"><label class="v-field">📍 <span data-lang="fr">Ta ville</span><span data-lang="en">Your city</span><span data-lang="es">Tu ciudad</span><select autocomplete="off" class="set-city"></select></label>
-            <label class="v-field">🚙 <span data-lang="fr">Voiture thermique à comparer</span><span data-lang="en">Fuel car to compare with</span><span data-lang="es">Coche de combustión con el que comparar</span><select autocomplete="off" class="set-thermal"></select></label>
-            <label class="v-field set-tcustom" hidden>⛽ <span data-lang="fr">Carburant</span><span data-lang="en">Fuel</span><span data-lang="es">Combustible</span><select autocomplete="off" class="set-tfuel"></select></label>
+          <div class="v-controls"><div class="v-field"><label for="sel-city">📍 <span data-lang="fr">Ta ville</span><span data-lang="en">Your city</span><span data-lang="es">Tu ciudad</span></label><select id="sel-city" autocomplete="off" class="set-city"></select></div>
+            <div class="v-field"><label for="sel-thermal">🚙 <span data-lang="fr">Voiture thermique à comparer</span><span data-lang="en">Fuel car to compare with</span><span data-lang="es">Coche de combustión con el que comparar</span></label><select id="sel-thermal" autocomplete="off" class="set-thermal"></select></div>
+            <div class="v-field set-tcustom" hidden><label for="sel-tfuel">⛽ <span data-lang="fr">Carburant</span><span data-lang="en">Fuel</span><span data-lang="es">Combustible</span></label><select id="sel-tfuel" autocomplete="off" class="set-tfuel"></select></div>
             <label class="v-field">📉 <span data-lang="fr">Consommation (L/100 km)</span><span data-lang="en">Consumption (L/100 km)</span><span data-lang="es">Consumo (L/100 km)</span><input autocomplete="off" type="number" class="set-tconso" min="2" max="20" step="0.1"></label></div>
           <div class="v-pump" hidden>
             <p class="v-pump-title"><span data-lang="fr">Prix moyen au litre aujourd’hui à</span><span data-lang="en">Average price per litre today in</span><span data-lang="es">Precio medio por litro hoy en</span> <b class="v-pump-where"></b> <small class="v-pump-date"></small></p>
@@ -254,13 +254,13 @@
         </div>
         </div>
         <div class="cmp-block cmp-panel" data-panel="trip">
-          <p class="sim-live-title"><label class="sim-speed"><span data-lang="fr">Trajet</span><span data-lang="en">Trip</span><span data-lang="es">Viaje</span><select autocomplete="off" class="set-trip">
+          <p class="sim-live-title"><div class="sim-speed"><label for="sel-trip"><span data-lang="fr">Trajet</span><span data-lang="en">Trip</span><span data-lang="es">Viaje</span></label><select id="sel-trip" autocomplete="off" class="set-trip">
               <option value="30">30 km</option>
               <option value="200" selected>Nice → Marseille (200 km)</option>
               <option value="470">Nice → Lyon (470 km)</option>
               <option value="930">Nice → Paris (930 km)</option>
               <option value="custom">…</option>
-            </select></label>
+            </select></div>
             <label class="sim-speed set-trip-custom" hidden><input autocomplete="off" type="number" class="set-tripkm" min="1" max="5000" step="1" value="100"> km</label>
           </p>
           <div class="cmp-month-grid">

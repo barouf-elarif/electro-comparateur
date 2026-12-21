@@ -24,6 +24,7 @@
     { id: "id3", g: "europe", n: "Volkswagen ID.3", bat: 58, conso: 15.5, ac: 11, dc: 120 },
     { id: "mg4", g: "asie", n: "MG4", bat: 64, conso: 16, ac: 11, dc: 140 },
     { id: "ioniq5", g: "asie", n: "Hyundai Ioniq 5", bat: 77, conso: 17, ac: 11, dc: 230 },
+    { id: "ioniq6", g: "asie", n: "Hyundai Ioniq 6", bat: 77, conso: 15, ac: 11, dc: 235 },
     { id: "ev6", g: "asie", n: "Kia EV6", bat: 77, conso: 17.5, ac: 11, dc: 235 },
     { id: "dolphin", g: "asie", n: "BYD Dolphin", bat: 60, conso: 16, ac: 11, dc: 88 },
     { id: "seal", g: "asie", n: "BYD Seal", bat: 82, conso: 17, ac: 11, dc: 150 },
@@ -67,7 +68,7 @@
   ];
   // Thermique proposée au départ pour chaque voiture électrique (tant qu'on n'en a pas choisi une soi-même)
   var TWIN_DEFAULT = { moyenne: "moy_e", model3: "bmw3_e", model3lr: "bmw3_e", modely: "bmwx3_e", models: "merce_e", zoe: "clio_e", megane: "megane_e",
-                       e208: "c208_e", id3: "golf_e", mg4: "ceed_e", ioniq5: "tucson_e", ev6: "sportage_e", dolphin: "golf_e", seal: "bmw3_e", "500e": "f500_e", spring: "sandero_e" };
+                       e208: "c208_e", id3: "golf_e", mg4: "ceed_e", ioniq5: "tucson_e", ioniq6: "bmw3_e", ev6: "sportage_e", dolphin: "golf_e", seal: "bmw3_e", "500e": "f500_e", spring: "sandero_e" };
   function thermalEntry() { return THERMALS.filter(function (t) { return t.id === cfg.thermal; })[0] || THERMALS[0]; }
   function pickThermal(id) {
     var t = THERMALS.filter(function (x) { return x.id === id; })[0]; if (!t) return;
