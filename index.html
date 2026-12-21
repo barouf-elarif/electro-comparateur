@@ -369,6 +369,9 @@
         else delete html.dataset.theme;
         fill();
       });
+      // retour depuis le CV avec « Précédent » : Firefox ressort la page de sa mémoire (bfcache) et ses menus déroulants
+      // peuvent ne plus s'ouvrir ; on recharge la page pour repartir propre (et reprendre le thème choisi dans le CV)
+      window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
       new MutationObserver(fill).observe(html, { attributes: true, attributeFilter: ["lang"] });
       fill();
     })();
