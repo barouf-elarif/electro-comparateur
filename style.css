@@ -271,7 +271,7 @@ html body::after { right: 0; transform: scaleX(-1); }
 .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
 .brand img { border-radius: 10px; }
-.site-head .lang-switch { display: flex; gap: 8px; margin: 0; padding: 0; justify-content: flex-end; }
+.site-head .lang-switch { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; justify-content: flex-end; }
 .head-text { margin-top: 28px; }
 .site-head h1 { font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.1; margin: 0 0 12px; max-width: 22ch; text-wrap: balance; }
 .site-head p { margin: 0; max-width: 60ch; opacity: .88; font-size: 1.05rem; }

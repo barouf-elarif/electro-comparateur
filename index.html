@@ -337,30 +337,62 @@
     // Menu des thèmes : tous les thèmes du CV, même les secrets et ceux du labo (la liste vient de themes.js)
     (function () {
       var sel = document.querySelector(".theme-select"), html = document.documentElement;
+      // Sur l'ordinateur du développeur seulement (pas sur le site en ligne) : deux menus, thèmes clairs et thèmes foncés
+      var LOCAL = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
       var T = {
         auto: { fr: "🎨 Automatique", en: "🎨 Automatic", es: "🎨 Automático" },
         base: { fr: "Thèmes", en: "Themes", es: "Temas" },
         secret: { fr: "Thèmes secrets", en: "Secret themes", es: "Temas secretos" },
         labo: { fr: "Laboratoire", en: "Lab", es: "Laboratorio" },
-        tip: { fr: "Thème", en: "Theme", es: "Tema" }
+        tip: { fr: "Thème", en: "Theme", es: "Tema" },
+        clair: { fr: "☀️ Thèmes clairs", en: "☀️ Light themes", es: "☀️ Temas claros" },
+        fonce: { fr: "🌙 Thèmes foncés", en: "🌙 Dark themes", es: "🌙 Temas oscuros" }
       };
       var NOMS = { light: { en: "☀️ Light", es: "☀️ Claro" }, dark: { en: "🌙 Dark", es: "🌙 Oscuro" }, violet: { en: "🟣 Purple", es: "🟣 Morado" }, vert: { en: "🟢 Green", es: "🟢 Verde" }, orange: { en: "🟠 Orange", es: "🟠 Naranja" }, eclipse: { en: "🌑 Eclipse", es: "🌑 Eclipse" } };
       function lang() { return html.lang || "fr"; }
+      // Un thème est foncé si son CSS demande « color-scheme: dark » : on l'essaie un instant, sans affichage entre les deux
+      var SOMBRES = {};
+      if (LOCAL) {
+        var avant = html.dataset.theme;
+        (window.THEMES_CV || []).forEach(function (x) {
+          html.dataset.theme = x.id;
+          SOMBRES[x.id] = getComputedStyle(html).colorScheme.indexOf("dark") > -1;
+        });
+        if (avant) html.dataset.theme = avant; else delete html.dataset.theme;
+      }
+      // Les menus : un seul en ligne ; en local, le menu « clairs » (avec Automatique) et un second menu « foncés »
+      var menus = [{ el: sel, garde: function (x) { return !LOCAL || !SOMBRES[x.id]; }, titre: "clair" }];
+      if (LOCAL) {
+        var sel2 = document.createElement("select");
+        sel2.className = "theme-select";
+        sel.after(sel2);
+        menus.push({ el: sel2, garde: function (x) { return SOMBRES[x.id]; }, titre: "fonce" });
+      }
       function fill() {
         var l = lang(), cur = html.dataset.theme || "auto";
-        var opt = function (id, nom) { return '<option value="' + id + '"' + (id === cur ? " selected" : "") + ">" + nom + "</option>"; };
-        var out = opt("auto", T.auto[l]);
-        ["base", "secret", "labo"].forEach(function (g) {
-          var list = (window.THEMES_CV || []).filter(function (x) { return x.groupe === g; });
-          if (!list.length) return;
-          out += '<optgroup label="' + T[g][l] + '">' + list.map(function (x) { return opt(x.id, (NOMS[x.id] && NOMS[x.id][l]) || x.nom); }).join("") + "</optgroup>";
+        menus.forEach(function (m, i) {
+          var opt = function (id, nom) { return '<option value="' + id + '"' + (id === cur ? " selected" : "") + ">" + nom + "</option>"; };
+          // en local, la première ligne de chaque menu sert de titre ; elle reste affichée si le thème choisi est dans l'autre menu
+          var out = LOCAL ? '<option value="" disabled>' + T[m.titre][l] + "</option>" : "";
+          if (i === 0) out += opt("auto", T.auto[l]);
+          ["base", "secret", "labo"].forEach(function (g) {
+            var list = (window.THEMES_CV || []).filter(function (x) { return x.groupe === g && m.garde(x); });
+            if (!list.length) return;
+            out += '<optgroup label="' + T[g][l] + '">' + list.map(function (x) { return opt(x.id, (NOMS[x.id] && NOMS[x.id][l]) || x.nom); }).join("") + "</optgroup>";
+          });
+          m.el.innerHTML = out;
+          if (m.el.value !== cur) m.el.value = "";
+          m.el.title = LOCAL ? T[m.titre][l] : T.tip[l]; m.el.setAttribute("aria-label", m.el.title);
         });
-        sel.innerHTML = out;
-        sel.title = T.tip[l]; sel.setAttribute("aria-label", sel.title);
       }
-      sel.addEventListener("change", function () {
-        if (sel.value === "auto") delete html.dataset.theme; else html.dataset.theme = sel.value;
-        try { localStorage.setItem("theme", sel.value); } catch (e) {}
+      menus.forEach(function (m) {
+        m.el.addEventListener("change", function () {
+          var v = m.el.value;
+          if (!v) return;
+          if (v === "auto") delete html.dataset.theme; else html.dataset.theme = v;
+          try { localStorage.setItem("theme", v); } catch (e) {}
+          fill();   // l'autre menu revient sur son titre
+        });
       });
       // thème changé dans le CV (autre onglet, même domaine) : on l'applique ici tout de suite, sans recharger
       window.addEventListener("storage", function (e) {
