@@ -34,3 +34,5 @@ Simulateur de recharge de voiture électrique, réalisé par **Elarif Barouf** p
 Site statique : HTML, CSS et JavaScript, sans dépendance. Pour le voir en local : `xdg-open index.html`.
 
 Mon CV : https://barouf-elarif.github.io/stage-at-vev/
+
+Soutenir le simulateur (don PayPal) : https://paypal.me/ElarifBarouf

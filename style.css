@@ -406,6 +406,12 @@ main.container { margin-top: -24px; padding-top: 0; }
 
 /* Bouton « Tout réinitialiser » (pied de page) */
 .foot-reset { margin: 18px auto 0; text-align: center; }
+/* Bouton de don (PayPal) */
+.foot-don { margin: 22px auto 0; padding: 0 20px; text-align: center; }
+.foot-don p { margin: 0 auto 10px; }
+.don-btn { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; }
+.don-btn:hover { filter: brightness(1.08); }
+@media print { .foot-don { display: none; } }
 .reset-all { font: inherit; font-size: .85rem; font-weight: 700; color: var(--muted); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
 .reset-all:hover { color: var(--accent); border-color: var(--accent); }
 

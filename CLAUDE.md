@@ -75,5 +75,6 @@ Le site est en HTML, CSS et JavaScript, sans outil de build, sans framework et s
 ## Confidentialité
 
 - **Aucune information personnelle** dans le code, les commits, ce fichier ou le README : pas d'adresse e-mail, pas de numéro de téléphone, pas d'identifiant de compte, pas d'information interne à une entreprise.
+  - Seule exception, voulue par l'auteur : le lien de don PayPal.me du pied de page (et du README). Ne pas en ajouter d'autre.
 - **Aucun secret** : le site n'a besoin d'aucune clé d'API. N'en ajouter aucune, et ne jamais mettre de jeton ou de mot de passe dans le dépôt, qui est public.
 - **Données** : n'envoyer aux services extérieurs (API des carburants, ABRP) que les données nécessaires, c'est-à-dire des coordonnées de ville et un modèle de voiture, jamais de données sur le visiteur.
