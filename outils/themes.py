@@ -18,13 +18,14 @@ def liste(nom):
     return re.findall(r'"([a-z0-9]+)"', re.search(r"var " + nom + r" = \[(.*?)\];", js, re.S).group(1))
 themes, secrets, labo = liste("THEMES"), liste("LOCKABLE"), liste("LAB_THEMES")
 
-# Couleurs : le premier bloc de variables de chaque thème (seulement les variables --…)
+# Couleurs : le premier bloc de variables de chaque thème qui donne --accent (seulement les variables --…) ;
+# les autres blocs, comme les couleurs des combats de boss (--fx-…), sont ignorés
 sortie = ["/* Fichier créé par outils/themes.py à partir du CV : ne pas modifier à la main */"]
 for t, bloc in re.findall(r'^html\[data-theme="([a-z0-9]+)"\] \{([^}]*)\}', css, re.M):
     if t not in themes or f'"{t}"' in "".join(sortie[1:]) and False:
         continue
     decl = [d.strip() for d in bloc.split(";") if d.strip().startswith("--") or d.strip().startswith("color-scheme")]
-    if decl and not any(s.startswith(f'html[data-theme="{t}"]') for s in sortie):
+    if any(x.startswith("--accent:") for x in decl) and not any(s.startswith(f'html[data-theme="{t}"]') for s in sortie):
         sortie.append(f'html[data-theme="{t}"] {{ ' + "; ".join(decl) + "; }")
 open(os.path.join(here, "themes.css"), "w", encoding="utf-8").write("\n".join(sortie) + "\n")
 
