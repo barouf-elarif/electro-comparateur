@@ -23,9 +23,9 @@
     { id: "e208", g: "europe", n: "Peugeot e-208", bat: 48, conso: 15.5, ac: 11, dc: 100 },
     { id: "id3", g: "europe", n: "Volkswagen ID.3", bat: 58, conso: 15.5, ac: 11, dc: 120 },
     { id: "mg4", g: "asie", n: "MG4", bat: 64, conso: 16, ac: 11, dc: 140 },
-    { id: "ioniq5", g: "asie", n: "Hyundai Ioniq 5", bat: 77, conso: 17, ac: 11, dc: 230 },
-    { id: "ioniq6", g: "asie", n: "Hyundai Ioniq 6", bat: 77, conso: 15, ac: 11, dc: 235 },
-    { id: "ev6", g: "asie", n: "Kia EV6", bat: 77, conso: 17.5, ac: 11, dc: 235 },
+    { id: "ioniq5", g: "asie", n: "Hyundai Ioniq 5", bat: 77, conso: 17, ac: 11, dc: 230, v800: true },
+    { id: "ioniq6", g: "asie", n: "Hyundai Ioniq 6", bat: 77, conso: 15, ac: 11, dc: 235, v800: true },
+    { id: "ev6", g: "asie", n: "Kia EV6", bat: 77, conso: 17.5, ac: 11, dc: 235, v800: true },
     { id: "dolphin", g: "asie", n: "BYD Dolphin", bat: 60, conso: 16, ac: 11, dc: 88 },
     { id: "seal", g: "asie", n: "BYD Seal", bat: 82, conso: 17, ac: 11, dc: 150 },
     { id: "500e", g: "europe", n: "Fiat 500e", bat: 42, conso: 14, ac: 11, dc: 85 },
@@ -99,6 +99,10 @@
   // Puissances qu'on peut choisir à la borne selon la prise (kW)
   var POWERS = { ac: [3.7, 7.4, 11, 22], dc: [50, 100, 150, 350] };
   var DEFAULT_POWER = { ac: 11, dc: 150 };
+  // Voitures en 800 V (v800 dans CARS) sur un Superchargeur Tesla V3, qui ne monte qu'à environ 500 V : la voiture doit élever
+  // la tension elle-même et charge beaucoup moins vite. Essais publiés : 97 kW (Kia EV6 2024, Ioniq 6) à 126 kW (Ioniq 5 2025),
+  // selon InsideEVs et des essais de propriétaires (forum GoingElectric). On prend 100 kW, une valeur ronde et prudente.
+  var SC_800 = 100;
   var FUELS = {
     diesel: { n: { fr: "Diesel", en: "Diesel", es: "Diésel" }, price: 1.70, conso: 6, co2: 2.65 },
     essence: { n: { fr: "Essence", en: "Petrol", es: "Gasolina" }, price: 1.80, conso: 6.5, co2: 2.30 }
@@ -189,6 +193,7 @@
                    dc: "⚡ Combo CCS2 branché : courant continu, de 50 à 350 kW. C’est la charge rapide. Choisis la puissance." },
           mPower: function (p) { return "🎚️ Puissance de la borne réglée sur " + p + " kW."; },
           mLimit: function (b, c) { return " La voiture n’accepte que " + c + " kW : la borne de " + b + " kW ne charge pas plus vite."; },
+          mV800: function (c) { return " Superchargeur Tesla V3 (environ 500 V) et voiture en 800 V : elle doit élever la tension elle-même, donc pas plus de " + c + " kW environ."; },
           mStart: "▶ La charge démarre. Suis-la en direct sur la plateforme.",
           mFull: function (p) { return "🔋 Objectif atteint (" + p + " %) ! La borne s’arrête toute seule."; },
           mTaper: "📉 Au-dessus de 80 %, la puissance baisse pour protéger la batterie.",
@@ -209,6 +214,7 @@
                    dc: "⚡ Combo CCS2 plugged in: direct current, from 50 to 350 kW. This is fast charging. Choose the power." },
           mPower: function (p) { return "🎚️ Charger power set to " + p + " kW."; },
           mLimit: function (b, c) { return " The car only accepts " + c + " kW: the " + b + " kW charger is no faster."; },
+          mV800: function (c) { return " Tesla V3 Supercharger (about 500 V) and an 800 V car: the car has to boost the voltage itself, so no more than about " + c + " kW."; },
           mStart: "▶ Charging starts. Follow it live on the platform.",
           mFull: function (p) { return "🔋 Target reached (" + p + "%)! The charger stops by itself."; },
           mTaper: "📉 Above 80%, power drops to protect the battery.",
@@ -229,6 +235,7 @@
                    dc: "⚡ Combo CCS2 conectado: corriente continua, de 50 a 350 kW. Es la carga rápida. Elige la potencia." },
           mPower: function (p) { return "🎚️ Potencia del cargador ajustada a " + p + " kW."; },
           mLimit: function (b, c) { return " El coche solo acepta " + c + " kW: el cargador de " + b + " kW no carga más rápido."; },
+          mV800: function (c) { return " Supercargador Tesla V3 (unos 500 V) y coche de 800 V: el coche tiene que elevar la tensión él mismo, así que no más de unos " + c + " kW."; },
           mStart: "▶ La carga empieza. Síguela en directo en la plataforma.",
           mFull: function (p) { return "🔋 ¡Objetivo alcanzado (" + p + " %)! El cargador se detiene solo."; },
           mTaper: "📉 Por encima del 80 %, la potencia baja para proteger la batería.",
@@ -259,6 +266,9 @@
     return hh + " " + t.h + " " + String(mm).padStart(2, "0");
   }
   function car() { return cfg.car === "perso" ? { bat: cfg.bat, conso: cfg.conso, ac: cfg.ac, dc: cfg.dc } : CARS.filter(function (c) { return c.id === cfg.car; })[0] || CARS[0]; }
+  // Bridage d'une voiture en 800 V sur un Superchargeur Tesla (voir SC_800) ; sinon pas de limite
+  function boosted(kind) { return kind === "dc" && !!car().v800 && (cfg.place === "sctesla" || cfg.place === "scother"); }
+  function capFor(kind) { return boosted(kind) ? SC_800 : Infinity; }
   function fuel() { return FUELS[cfg.fuel] || FUELS.diesel; }
 
   // ---------- La charge en direct ----------
@@ -288,7 +298,7 @@
     if (s < 50) f = 1;
     else if (s < 80) f = 1 - (s - 50) / 30 * 0.6;    // 100 % -> 40 %
     else f = 0.4 - (s - 80) / 20 * 0.35;             // 40 % -> 5 %
-    return Math.max(Math.min(5, m), m * f);
+    return Math.min(capFor(kind), Math.max(Math.min(5, m), m * f));   // en 800 V sur Superchargeur : plafond plat, puis la baisse normale
   }
   // Temps (minutes) pour aller d'un niveau à un autre avec une puissance de borne donnée
   function chargeTime(p, kind, from, to) {
@@ -317,7 +327,7 @@
   function snapshot(x) {
     var c = car(), kind = plug, r = fuelInfo();
     r.date = new Date(); r.car = cfg.car; r.bat = c.bat; r.place = cfg.place; r.plug = kind; r.pmax = maxPower;
-    r.real = Math.min(maxPower, kind === "ac" ? c.ac : c.dc); r.s0 = startSoc; r.s1 = soc; r.e = energy; r.m = minutes; r.price = cfg.price; r.x = x;
+    r.real = Math.min(maxPower, kind === "ac" ? c.ac : c.dc, capFor(kind)); r.s0 = startSoc; r.s1 = soc; r.e = energy; r.m = minutes; r.price = cfg.price; r.x = x;
     return r;
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
@@ -532,6 +542,7 @@
   function limitNote() {
     if (!plug) return "";
     var lim = plug === "ac" ? car().ac : car().dc;
+    if (boosted(plug) && maxPower > SC_800) return tr().mV800(kw(SC_800));
     return maxPower > lim ? tr().mLimit(kw(maxPower), kw(lim)) : "";
   }
   $(".sim-power-select select").addEventListener("change", function (e) {
@@ -757,7 +768,7 @@
     var year = compare(cfg.km * 12 / 100 * c.conso), saved = year.co2Fuel - year.co2Elec;
     $(".cco2").innerHTML = "<b>" + num(saved / 1000, 1) + " t</b><br>" + t.trees(Math.max(1, Math.round(saved / TREE)));
     var p = plug ? maxPower : DEFAULT_POWER.dc, kind = plug || "dc";
-    var real = Math.min(p, kind === "ac" ? c.ac : c.dc);
+    var real = Math.min(p, kind === "ac" ? c.ac : c.dc, capFor(kind));
     $(".ctime").innerHTML = "<b>" + fmtTime(c.conso / real * 60) + "</b> (" + kw(real) + " kW)";
     $(".crange").innerHTML = "<b>≈ " + Math.round(c.bat / c.conso * 100) + " km</b><br>" + kw(c.bat) + " kWh";
   }
@@ -847,7 +858,7 @@
     var from = cfg.start, to = cfg.target, c = car(), rows = [];
     $(".cmp-span").textContent = tr().span(from, to);
     [["ac", 3.7], ["ac", 7.4], ["ac", 11], ["ac", 22], ["dc", 50], ["dc", 150], ["dc", 350]].forEach(function (r) {
-      rows.push({ kind: r[0], p: r[1], real: Math.min(r[1], r[0] === "ac" ? c.ac : c.dc), t: to > from ? chargeTime(r[1], r[0], from, to) : 0 });
+      rows.push({ kind: r[0], p: r[1], real: Math.min(r[1], r[0] === "ac" ? c.ac : c.dc, capFor(r[0])), t: to > from ? chargeTime(r[1], r[0], from, to) : 0 });
     });
     var max = Math.max.apply(null, rows.map(function (r) { return r.t; })) || 1;
     $(".cmp-times").innerHTML = rows.map(function (r) {
@@ -872,7 +883,7 @@
       return cfg.prices[kind === "ac" ? "acpub" : "dcville"];
     }
     var rows = [["ac", 3.7], ["ac", 7.4], ["ac", 11], ["ac", 22], ["dc", 50], ["dc", 150], ["dc", 350]].map(function (r) {
-      return { kind: r[0], p: r[1], real: Math.min(r[1], r[0] === "ac" ? c.ac : c.dc), cost: kwh * priceFor(r[0]) };
+      return { kind: r[0], p: r[1], real: Math.min(r[1], r[0] === "ac" ? c.ac : c.dc, capFor(r[0])), cost: kwh * priceFor(r[0]) };
     });
     var max = Math.max.apply(null, rows.map(function (r) { return r.cost; })) || 1;
     $(".cmp-prices").innerHTML = rows.map(function (r) {
