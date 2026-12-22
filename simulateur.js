@@ -113,6 +113,7 @@
     { id: "acpub", price: 0.45, n: { fr: "🔌 Borne publique AC", en: "🔌 Public AC charger", es: "🔌 Cargador público AC" } },
     { id: "dcville", price: 0.60, n: { fr: "⚡ Charge rapide DC en ville", en: "⚡ DC fast charging in town", es: "⚡ Carga rápida DC en ciudad" } },
     { id: "dcauto", price: 0.60, n: { fr: "🛣️ Charge rapide DC sur l’autoroute", en: "🛣️ DC fast charging on the motorway", es: "🛣️ Carga rápida DC en autopista" } },
+    { id: "electra", price: 0.64, n: { fr: "⚡ Electra, charge rapide DC", en: "⚡ Electra, DC fast charging", es: "⚡ Electra, carga rápida DC" } },   // sans abonnement ni appli (0,39 à 0,64 € avec l'appli)
     { id: "sctesla", price: 0.35, n: { fr: "🚘 Superchargeur Tesla, avec une Tesla", en: "🚘 Tesla Supercharger, with a Tesla", es: "🚘 Supercargador Tesla, con un Tesla" } },
     { id: "scother", price: 0.50, n: { fr: "🚘 Superchargeur Tesla, autre voiture", en: "🚘 Tesla Supercharger, other car", es: "🚘 Supercargador Tesla, otro coche" } },
     { id: "perso", price: 0.45, n: { fr: "✏️ Mon prix", en: "✏️ My price", es: "✏️ Mi precio" } }
@@ -625,7 +626,7 @@
     return t.id === "perso" ? L({ fr: "une thermique " + L(FUELS[cfg.tFuel].n).toLowerCase() + " à " + lPer100(cfg.tConso), en: "a " + L(FUELS[cfg.tFuel].n).toLowerCase() + " car at " + lPer100(cfg.tConso), es: "un coche de " + L(FUELS[cfg.tFuel].n).toLowerCase() + " a " + lPer100(cfg.tConso) })
                             : L(t.n) + (t.v ? " " + t.v : "") + " (" + L(FUELS[t.f].n).toLowerCase() + ")";
   }
-  var PLACE_PLUG = { home: "ac", acpub: "ac", dcville: "dc", dcauto: "dc", sctesla: "dc", scother: "dc" };   // « Mon prix » : pas de type imposé
+  var PLACE_PLUG = { home: "ac", acpub: "ac", dcville: "dc", dcauto: "dc", electra: "dc", sctesla: "dc", scother: "dc" };   // « Mon prix » : pas de type imposé
   function placeKind() { return PLACE_PLUG[cfg.place] || null; }
   function defPrice(id) { return PLACES.filter(function (x) { return x.id === id; })[0].price; }
   // Panneau « Prix du kWh » : une ligne par lieu, le bouton rond choisit le lieu, le champ modifie le prix
